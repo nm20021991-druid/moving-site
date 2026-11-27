@@ -5,6 +5,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 :root{
   color-scheme:dark;
@@ -84,12 +86,28 @@ h1 .line:nth-child(3) span{animation-delay:.24s}
 .quote h3{font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
 .quote h3 small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .map{margin:16px 0;border-radius:14px;background:#070b16;border:1px solid var(--line);overflow:hidden;aspect-ratio:16/10;position:relative}
-.map svg{width:100%;height:100%;display:block}
-.map .city{fill:#33415e}
-.map .city.on{fill:var(--accent)}
-.map .lbl{fill:#6c6f78;font:600 9px Inter}
-.map .lbl.on{fill:var(--paper)}
-.map .route{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 6}
+.map #lmap{position:absolute;inset:0;background:#070b16}
+.map .leaflet-tile-pane{filter:invert(1) hue-rotate(195deg) brightness(.85) contrast(.9) saturate(.5)}
+.map .leaflet-container{font-family:Inter,system-ui,sans-serif}
+.map .leaflet-control-zoom a{background:#121726;color:var(--paper);border-color:var(--line)}
+.map .leaflet-control-zoom a:hover{background:#1b2236}
+.map .leaflet-control-attribution{background:rgba(7,11,22,.7);color:#6c6f78;font-size:9px}
+.map .leaflet-control-attribution a{color:#8a8d96}
+.map .miles{z-index:500}
+.map-hint{position:absolute;left:10px;bottom:8px;z-index:500;font:600 10px Inter;color:#9a9ca3;background:rgba(7,11,22,.75);padding:3px 8px;border-radius:999px;pointer-events:none}
+.pin-lbl{background:var(--ink)!important;color:var(--paper)!important;border:1px solid var(--accent)!important;border-radius:8px!important;font:700 11px Inter!important;padding:3px 7px!important;box-shadow:none!important}
+.pin-lbl::before{display:none}
+.zone-lbl{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--accent)!important;font:800 10px Inter!important;letter-spacing:.08em;text-transform:uppercase}
+.zone-lbl::before{display:none}
+.truck-ic{font-size:20px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.field select optgroup{color:#9a9ca3;font-weight:700}
+.field select option{color:var(--paper);background:#0d0e11}
+/* back to top */
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;background:var(--accent);color:var(--ink);font:800 22px Inter;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+.totop:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+@media(max-width:700px){.totop{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:46px;height:46px}}
 .map .miles{position:absolute;right:12px;top:10px;font:800 12px Inter;background:var(--accent);color:var(--ink);padding:4px 9px;border-radius:999px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
@@ -277,7 +295,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
       <div class="badge-row">
         <a class="chip" href="#contact"><span class="dot"></span>Booking this week →</a>
         <a class="chip" href="#faq-damage">🛡️ We pay for anything we damage</a>
-        <a class="chip" href="#area">📍 Sacramento · Bay Area · West Coast</a>
+        <a class="chip" href="#area">📍 Pickup Sac &amp; Bay Area · Deliver to any state</a>
       </div>
       <h1 class="display">
         <span class="line"><span>Your whole life.</span></span>
@@ -296,12 +314,13 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
     <div class="quote" id="quote">
       <h3>Instant estimate <small>No email needed</small></h3>
       <div class="map">
-        <svg id="mapsvg" viewBox="0 0 400 250"></svg>
+        <div id="lmap" aria-label="Route map"></div>
+        <div class="map-hint"><span style="color:var(--accent)">◌</span> Pickup zones · drag &amp; zoom</div>
         <div class="miles" id="miles">— mi</div>
       </div>
       <div class="fields">
-        <div class="field"><label>Moving from</label><select id="from"></select></div>
-        <div class="field"><label>Moving to</label><select id="to"></select></div>
+        <div class="field"><label>Pickup (Sac / Bay Area)</label><select id="from"></select></div>
+        <div class="field"><label>Moving to (any state)</label><select id="to"></select></div>
         <div class="sizes" id="sizes">
           <button data-s="0">Studio</button><button data-s="1">1 BR</button><button data-s="2" class="on">2 BR</button><button data-s="3">3 BR</button><button data-s="4">4 BR+</button>
         </div>
@@ -479,17 +498,17 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
 <section id="area" style="background:var(--ink2);border-block:1px solid var(--line)">
   <div class="wrap area">
     <div class="rings rv">
-      <div class="ring r3"><span>West Coast</span></div>
-      <div class="ring r2"><span>Bay Area · 90 mi</span></div>
-      <div class="ring r1"><span>Home base</span></div>
+      <div class="ring r3"><span>Delivery · any US state</span></div>
+      <div class="ring r2"><span>Pickup · Bay Area</span></div>
+      <div class="ring r1"><span>Pickup · Sacramento</span></div>
       <div class="core">Sacramento<small>HQ</small></div>
     </div>
     <div class="rv">
       <div class="eyebrow">Service area</div>
-      <h2 class="display" style="font-size:clamp(44px,6vw,84px);margin:14px 0 34px">Starting from<br><span class="hl">Sacramento.</span><br>Going anywhere.</h2>
-      <div class="tier hot1"><h4>Greater Sacramento</h4><p>Sacramento, Elk Grove, Roseville, Rocklin, Folsom, Citrus Heights, Rancho Cordova, Davis, Woodland, West Sacramento</p></div>
-      <div class="tier"><h4>Bay Area</h4><p>San Francisco, Oakland, Berkeley, San Jose, Walnut Creek, Vacaville, Napa, Santa Rosa, Stockton</p></div>
-      <div class="tier"><h4>Long distance</h4><p>Reno, Lake Tahoe, Los Angeles, Portland, Seattle — yes, we've driven a full truck to Washington.</p></div>
+      <h2 class="display" style="font-size:clamp(44px,6vw,84px);margin:14px 0 34px">We load here.<br><span class="hl">We deliver</span><br>anywhere.</h2>
+      <div class="tier hot1"><h4>Pickup: Greater Sacramento</h4><p>Sacramento, Elk Grove, Roseville, Rocklin, Folsom, Citrus Heights, Rancho Cordova, Davis, Woodland, West Sacramento</p></div>
+      <div class="tier hot1"><h4>Pickup: Bay Area</h4><p>San Francisco, Oakland, Berkeley, San Jose, Walnut Creek, Vacaville, Napa, Santa Rosa, Stockton</p></div>
+      <div class="tier"><h4>Delivery: anywhere in the US</h4><p>Anywhere in California, Nevada, Oregon, Washington, Arizona, Texas and beyond. We load in Sacramento or the Bay Area and drive it to you, same crew start to finish. We've already driven a full truck to Washington.</p></div>
     </div>
   </div>
 </section>
@@ -511,12 +530,12 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
 <section id="faq" style="padding-top:0">
   <div class="wrap faq">
     <div class="sec-head rv"><h2 class="display">Questions<span class="hl">?</span></h2></div>
+    <details id="faq-damage"><summary>What if something gets damaged?</summary><p>We pay for it. If anything we move gets damaged, tell us and we'll repair it or cover the cost. So far, we haven't had to.</p></details>
     <details><summary>How much does a move cost?</summary><p>We charge by the hour: $110/hr for 2 movers with a truck, $150/hr for 3. Labor only (your truck) is $90/hr and $130/hr. There's a 3-hour minimum, and Double Drive Time applies to moves over 10 miles. Long-distance moves get a fixed total. Use the estimator at the top for a ballpark.</p></details>
     <details><summary>Do you move from San Francisco to Sacramento too?</summary><p>Yes — both directions. Sacramento ⇄ Bay Area is our most common route.</p></details>
-    <details><summary>Do you do long-distance moves out of California?</summary><p>Yes. We've moved families to Washington, Oregon and Nevada. Same crew from pickup to delivery.</p></details>
+    <details><summary>Do you do long-distance moves out of California?</summary><p>Yes, to any state. We pick up in the Sacramento area or the Bay Area and deliver anywhere in the US. Same crew from pickup to delivery. We've already moved families to Washington, Oregon and Nevada. We don't pick up outside Northern California.</p></details>
     <details><summary>Is wrapping furniture extra?</summary><p>No. Moving pads, unlimited shrink wrap and tape, disassembly and reassembly, and TV unmounting are all included in the hourly rate.</p></details>
     <details><summary>What is Double Drive Time?</summary><p>For moves over 10 miles, the drive between your old and new place is billed at twice the actual time. It covers the crew's trip back and is standard for California movers. Moves under 10 miles don't have it.</p></details>
-    <details id="faq-damage"><summary>What if something gets damaged?</summary><p>We pay for it. If anything we move gets damaged, tell us and we'll repair it or cover the cost. So far, we haven't had to.</p></details>
     <details><summary>How far ahead should I book?</summary><p>1–2 weeks is ideal. End of month and weekends go fast — call and we'll try to fit you in.</p></details>
   </div>
 </section>
@@ -542,53 +561,84 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
 
 <footer><div class="wrap foot"><div class="logo"><span class="logo-box">S</span><span class="logo-name">Swift Haulers<small>Moving</small></span></div><div>Sacramento, CA · We pay for anything we damage</div><div>© 2026</div></div></footer>
 
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
 <a class="btn btn-amber mcall" href="tel:+19160000000">📞 Call for a free quote</a>
 
 <script>
 // ---------- cities (lat, lon) ----------
-const C = {
-  "Sacramento":[38.58,-121.49],"Elk Grove":[38.41,-121.37],"Roseville":[38.75,-121.29],"Folsom":[38.68,-121.18],
-  "Davis":[38.54,-121.74],"Rocklin":[38.79,-121.24],"Woodland":[38.68,-121.77],"Vacaville":[38.36,-121.99],
-  "Stockton":[37.96,-121.29],"Napa":[38.30,-122.29],"Santa Rosa":[38.44,-122.71],"Walnut Creek":[37.91,-122.06],
-  "Berkeley":[37.87,-122.27],"Oakland":[37.80,-122.27],"San Francisco":[37.77,-122.42],"San Jose":[37.34,-121.89],
-  "Lake Tahoe":[38.94,-119.98],"Reno, NV":[39.53,-119.81],
-  "Los Angeles":[34.05,-118.24],"Portland, OR":[45.52,-122.68],"Seattle, WA":[47.61,-122.33]
+// Pickup only in Greater Sacramento and the Bay Area; delivery anywhere.
+const PICKUP = {
+  "Greater Sacramento": {"Sacramento":[38.58,-121.49],"Elk Grove":[38.41,-121.37],"Roseville":[38.75,-121.29],"Rocklin":[38.79,-121.24],"Folsom":[38.68,-121.18],"Citrus Heights":[38.71,-121.28],"Rancho Cordova":[38.59,-121.30],"West Sacramento":[38.58,-121.53],"Davis":[38.54,-121.74],"Woodland":[38.68,-121.77]},
+  "Bay Area": {"San Francisco":[37.77,-122.42],"Oakland":[37.80,-122.27],"Berkeley":[37.87,-122.27],"San Jose":[37.34,-121.89],"Walnut Creek":[37.91,-122.06],"Fremont":[37.55,-121.99],"Daly City":[37.69,-122.47],"San Mateo":[37.56,-122.32],"Palo Alto":[37.44,-122.14],"Concord":[37.98,-122.03],"Vacaville":[38.36,-121.99],"Napa":[38.30,-122.29],"Santa Rosa":[38.44,-122.71],"Stockton":[37.96,-121.29]}
 };
-const names = Object.keys(C);
+const DELIVERY = {
+  "California": {"Lake Tahoe":[38.94,-119.98],"Fresno":[36.74,-119.79],"Redding":[40.59,-122.39],"Chico":[39.73,-121.84],"Monterey":[36.60,-121.89],"Los Angeles":[34.05,-118.24],"San Diego":[32.72,-117.16]},
+  "West": {"Reno, NV":[39.53,-119.81],"Las Vegas, NV":[36.17,-115.14],"Portland, OR":[45.52,-122.68],"Bend, OR":[44.06,-121.31],"Seattle, WA":[47.61,-122.33],"Spokane, WA":[47.66,-117.43],"Boise, ID":[43.62,-116.20],"Salt Lake City, UT":[40.76,-111.89],"Phoenix, AZ":[33.45,-112.07],"Denver, CO":[39.74,-104.99],"Albuquerque, NM":[35.08,-106.65]},
+  "Central & South": {"Dallas, TX":[32.78,-96.80],"Austin, TX":[30.27,-97.74],"Houston, TX":[29.76,-95.37],"Oklahoma City, OK":[35.47,-97.52],"Kansas City, MO":[39.10,-94.58],"Nashville, TN":[36.16,-86.78],"Atlanta, GA":[33.75,-84.39]},
+  "East & North": {"Chicago, IL":[41.88,-87.63],"Minneapolis, MN":[44.98,-93.27],"Charlotte, NC":[35.23,-80.84],"Miami, FL":[25.76,-80.19],"Orlando, FL":[28.54,-81.38],"Washington, DC":[38.91,-77.04],"New York, NY":[40.71,-74.01],"Boston, MA":[42.36,-71.06]}
+};
+const C = {};
+[PICKUP, DELIVERY].forEach(g=>Object.values(g).forEach(o=>Object.assign(C,o)));
 const from = document.getElementById('from'), to = document.getElementById('to');
-names.forEach(n=>{from.add(new Option(n,n)); to.add(new Option(n,n));});
+function fill(sel, groups){
+  Object.entries(groups).forEach(([g,cities])=>{
+    const og=document.createElement('optgroup'); og.label=g;
+    Object.keys(cities).forEach(n=>og.appendChild(new Option(n,n)));
+    sel.appendChild(og);
+  });
+}
+fill(from, PICKUP);
+fill(to, {...PICKUP, ...DELIVERY});
 from.value="Sacramento"; to.value="San Francisco";
 
-// projection for NorCal box
-const LON0=-123.1, LON1=-119.5, LAT0=37.1, LAT1=39.8;
-function P([la,lo]){
-  let x=(lo-LON0)/(LON1-LON0)*400, y=(LAT1-la)/(LAT1-LAT0)*250;
-  return [x,y];
+// ---------- interactive map (Leaflet) ----------
+let lastBounds=null, lmap=null, routeLine=null, pinA=null, pinB=null, truckM=null;
+const ll=n=>L.latLng(C[n][0],C[n][1]);
+function initMap(){
+  if(!window.L) return false;
+  lmap=L.map('lmap',{zoomControl:true,scrollWheelZoom:false,attributionControl:true,worldCopyJump:false}).setView([38.3,-121.8],8);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:12,minZoom:2,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(lmap);
+  lmap.zoomControl.setPosition('bottomright');
+  // pickup zones
+  const zone={color:'#ff5a36',weight:1.5,dashArray:'4 4',fillColor:'#ff5a36',fillOpacity:.10};
+  L.circle([38.62,-121.40],{...zone,radius:42000}).addTo(lmap).bindTooltip('Pickup zone',{direction:'top',className:'pin-lbl'});
+  L.circle([37.75,-122.20],{...zone,radius:55000}).addTo(lmap).bindTooltip('Pickup zone',{direction:'top',className:'pin-lbl'});
+  routeLine=L.polyline([],{color:'#ff5a36',weight:3,dashArray:'7 7',lineCap:'round'}).addTo(lmap);
+  const pin=()=>L.circleMarker([0,0],{radius:6,color:'#fff',weight:2,fillColor:'#ff5a36',fillOpacity:1});
+  pinA=pin().addTo(lmap); pinB=pin().addTo(lmap);
+  pinA.bindTooltip('',{permanent:true,direction:'top',offset:[0,-6],className:'pin-lbl'});
+  pinB.bindTooltip('',{permanent:true,direction:'top',offset:[0,-6],className:'pin-lbl'});
+  truckM=L.marker([0,0],{icon:L.divIcon({className:'',html:'<div class="truck-ic">🚚</div>',iconSize:[22,22],iconAnchor:[11,11]}),interactive:false}).addTo(lmap);
+  // fix size once the card has finished its fade-in
+  setTimeout(()=>{lmap.invalidateSize(false); if(lastBounds) lmap.fitBounds(lastBounds,{maxZoom:9,animate:false});},900);
+  return true;
 }
-function clampEdge([x,y]){ // pull off-map points onto edge
-  const cx=Math.max(14,Math.min(386,x)), cy=Math.max(14,Math.min(236,y));
-  return [cx,cy, (cx!==x||cy!==y)];
+function arc(a,b,n=60){ // gentle curve between two points
+  const [la1,lo1]=C[a],[la2,lo2]=C[b];
+  const mx=(la1+la2)/2, my=(lo1+lo2)/2, dx=la2-la1, dy=lo2-lo1, k=.18;
+  const cx=mx+dy*k, cy=my-dx*k; const pts=[];
+  for(let i=0;i<=n;i++){const t=i/n,u=1-t;pts.push([u*u*la1+2*u*t*cx+t*t*la2,u*u*lo1+2*u*t*cy+t*t*lo2]);}
+  return pts;
 }
-const svg=document.getElementById('mapsvg');
-const ns="http://www.w3.org/2000/svg";
-function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
-// faint grid
-for(let i=0;i<=400;i+=25) svg.appendChild(el('line',{x1:i,y1:0,x2:i,y2:250,stroke:'#0e1627'}));
-for(let i=0;i<=250;i+=25) svg.appendChild(el('line',{x1:0,y1:i,x2:400,y2:i,stroke:'#0e1627'}));
-// crude bay water
-svg.appendChild(el('path',{d:'M0 175 Q60 170 70 160 Q80 150 95 158 Q105 168 100 185 Q95 205 120 232 L125 250 L0 250Z',fill:'#0f1a2c'}));
-const route=el('path',{class:'route'}); svg.appendChild(route);
-const truck=el('text',{'font-size':'16'}); truck.textContent='🚚';
-const dots={};
-names.forEach(n=>{
-  const [x,y,off]=clampEdge(P(C[n]));
-  if(off) return;
-  const c=el('circle',{cx:x,cy:y,r:3,class:'city'}); svg.appendChild(c);
-  const t=el('text',{x:x+6,y:y+3,class:'lbl'}); t.textContent=n.replace(', NV',''); svg.appendChild(t);
-  dots[n]=[c,t];
-});
-const offLbl=el('text',{class:'lbl on','font-size':'10'}); svg.appendChild(offLbl);
-svg.appendChild(truck);
+function drawRoute(a,b){
+  if(!lmap) return;
+  const pts = a===b ? [C[a],C[b]] : arc(a,b);
+  routeLine.setLatLngs(pts);
+  pinA.setLatLng(C[a]).setTooltipContent(a); pinB.setLatLng(C[b]).setTooltipContent(b);
+  pinB.setStyle({opacity:a===b?0:1,fillOpacity:a===b?0:1});
+  if(a===b) pinB.closeTooltip(); else pinB.openTooltip();
+  lastBounds=L.latLngBounds(pts).pad(.25);
+  lmap.stop(); lmap.invalidateSize(false);
+  lmap.fitBounds(lastBounds,{maxZoom:9,animate:false});
+  cancelAnimationFrame(anim); let s0=null;
+  const step=ts=>{ if(!s0)s0=ts; const p=Math.min(1,(ts-s0)/1600), e=1-Math.pow(1-p,3);
+    truckM.setLatLng(pts[Math.round(e*(pts.length-1))]); if(p<1) anim=requestAnimationFrame(step);};
+  anim=requestAnimationFrame(step);
+}
 
 function miles(a,b){
   const R=3959,r=Math.PI/180,[la1,lo1]=C[a],[la2,lo2]=C[b];
@@ -606,19 +656,7 @@ let est=null;
 function update(){
   const a=from.value,b=to.value, mi=a===b?8:miles(a,b);
   document.getElementById('miles').textContent=mi+' mi';
-  Object.entries(dots).forEach(([n,[c,t]])=>{const on=n===a||n===b;c.classList.toggle('on',on);t.classList.toggle('on',on);c.setAttribute('r',on?5:3)});
-  const [x1,y1]=clampEdge(P(C[a])), [x2,y2,off]=clampEdge(P(C[b]));
-  offLbl.textContent='';
-  if(off){offLbl.textContent='→ '+b; offLbl.setAttribute('x',Math.min(x2,330)-4); offLbl.setAttribute('y',y2<20?y2+14:y2-8);}
-  const mx=(x1+x2)/2, my=(y1+y2)/2-Math.max(20,Math.hypot(x2-x1,y2-y1)*.25);
-  route.setAttribute('d',`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`);
-  // animate truck along route
-  cancelAnimationFrame(anim); const L=route.getTotalLength(); let s=null;
-  route.style.strokeDashoffset=0;
-  const step=ts=>{ if(!s)s=ts; const p=Math.min(1,(ts-s)/1400), e=1-Math.pow(1-p,3);
-    const pt=route.getPointAtLength(L*e); truck.setAttribute('x',pt.x-9); truck.setAttribute('y',pt.y+5);
-    if(p<1) anim=requestAnimationFrame(step);};
-  anim=requestAnimationFrame(step);
+  drawRoute(a,b);
 
   // price
   const s0=SZ[size]; const crew=s0.m; const rate=RATE[truckOn][crew];
@@ -626,7 +664,7 @@ function update(){
   if(mi>200){
     countTo(document.getElementById('price'),'Flat quote');
     document.getElementById('crew').textContent=`Long distance · ${mi} mi`;
-    pnote.textContent='Moves over 200 mi are priced as a fixed total. Call or text for it.';
+    pnote.textContent='Long-distance moves get a fixed total: price depends on the load, not the clock. Call or text and we\'ll quote it the same day.';
     est={route:`${a} → ${b}`,home:HOME[size],price:'flat quote by phone'};
     return;
   }
@@ -654,6 +692,7 @@ function countTo(node,txt){node.animate([{opacity:.2,transform:'translateY(6px)'
 from.onchange=to.onchange=update;
 document.querySelectorAll('#truckmode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#truckmode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');truckOn=+b.dataset.t;update();});
 document.querySelectorAll('#sizes button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sizes button').forEach(x=>x.classList.remove('on'));b.classList.add('on');size=+b.dataset.s;update();});
+initMap();
 update();
 
 // marquee
@@ -661,8 +700,10 @@ const mq=document.getElementById('mq');
 const list=["Sacramento","San Francisco","Roseville","Oakland","Folsom","San Jose","Elk Grove","Davis","Berkeley","Lake Tahoe","Reno","Seattle"];
 mq.innerHTML=[...list,...list].map(c=>`<span>${c} <b>✦</b></span>`).join('');
 
-// nav
-addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>30));
+// nav + back-to-top
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>30);totop.classList.toggle('show',scrollY>700);},{passive:true});
+totop.onclick=()=>{scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname);};
 
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
