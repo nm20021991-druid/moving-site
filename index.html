@@ -51,7 +51,8 @@ nav.scrolled{background:rgba(10,15,30,.85);backdrop-filter:blur(12px);border-bot
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
 @media(max-width:1000px){.hero-grid{grid-template-columns:1fr}}
 .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.chip{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:flex;align-items:center;gap:7px}
+.chip{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:flex;align-items:center;gap:7px;transition:border-color .2s,background .2s}
+a.chip:hover{border-color:var(--accent);background:rgba(255,90,54,.08)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 0 rgba(79,227,216,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(79,227,216,0)}100%{box-shadow:0 0 0 0 rgba(79,227,216,0)}}
 h1.display{font-size:clamp(56px,8.4vw,124px)}
@@ -122,7 +123,11 @@ section{padding:120px 0}
 @keyframes ring{50%{box-shadow:0 0 0 12px rgba(255,90,54,.08)}}
 .hot .tip{position:absolute;left:40px;top:50%;transform:translateY(-50%) scale(.9);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);border:1px solid var(--accent);padding:10px 12px;border-radius:10px;width:200px;font:600 13px/1.35 Inter;transition:.2s}
 .hot:hover .tip,.hot.open .tip{opacity:1;transform:translateY(-50%) scale(1)}
-.hot.left .tip{left:auto;right:40px}
+.hot .tip.left{left:auto;right:40px}
+.tour{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-family:Inter}
+.tour:hover{border-color:var(--accent)}
+.tour .arr-m{display:none}
+@media(max-width:900px){.tour .arr-d{display:none}.tour .arr-m{display:inline}}
 .checks{list-style:none;margin-top:30px;display:grid;gap:16px}
 .checks li{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:#d7d8dc}
 .checks li i{flex:none;width:28px;height:28px;border-radius:8px;background:rgba(79,227,216,.12);color:var(--accent2);display:grid;place-items:center;font-style:normal;font-weight:800}
@@ -265,9 +270,9 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
   <div class="wrap hero-grid">
     <div>
       <div class="badge-row">
-        <span class="chip"><span class="dot"></span>Booking this week</span>
-        <span class="chip">🛡️ We pay for anything we damage</span>
-        <span class="chip">Sacramento · Bay Area · West Coast</span>
+        <a class="chip" href="#contact"><span class="dot"></span>Booking this week →</a>
+        <a class="chip" href="#faq-damage">🛡️ We pay for anything we damage</a>
+        <a class="chip" href="#area">📍 Sacramento · Bay Area · West Coast</a>
       </div>
       <h1 class="display">
         <span class="line"><span>Your whole life.</span></span>
@@ -327,7 +332,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
       <div class="hot" style="left:12%;top:72%"><b>4</b><div class="tip">Spare boxes & wrap on board. We never run out mid-move.</div></div>
     </div>
     <div class="rv">
-      <div class="eyebrow">Tap the dots →</div>
+      <button class="eyebrow tour" id="tour"><span class="arr-d">←</span><span class="arr-m">↑</span> Tap the numbers on the photo, or show me</button>
       <h2 class="display" style="font-size:clamp(44px,6vw,84px);margin-top:14px">We pack trucks<br>like it's <span class="hl">Tetris.</span></h2>
       <p style="color:#b4b6bc;font-size:18px;margin-top:20px">Every inch used means fewer trips, less time on the clock, and a lower bill for you. And nothing slides around between Sacramento and wherever you're headed.</p>
       <ul class="checks">
@@ -506,6 +511,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
     <details><summary>Do you do long-distance moves out of California?</summary><p>Yes. We've moved families to Washington, Oregon and Nevada. Same crew from pickup to delivery.</p></details>
     <details><summary>Is wrapping furniture extra?</summary><p>No. Moving pads, unlimited shrink wrap and tape, disassembly and reassembly, and TV unmounting are all included in the hourly rate.</p></details>
     <details><summary>What is Double Drive Time?</summary><p>For moves over 10 miles, the drive between your old and new place is billed at twice the actual time. It covers the crew's trip back and is standard for California movers. Moves under 10 miles don't have it.</p></details>
+    <details id="faq-damage"><summary>What if something gets damaged?</summary><p>We pay for it. If anything we move gets damaged, tell us and we'll repair it or cover the cost. So far, we haven't had to.</p></details>
     <details><summary>How far ahead should I book?</summary><p>1–2 weeks is ideal. End of month and weekends go fast — call and we'll try to fit you in.</p></details>
   </div>
 </section>
@@ -659,6 +665,15 @@ document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*8
 
 // hotspots tap on mobile
 document.querySelectorAll('.hot').forEach(h=>h.onclick=()=>h.classList.toggle('open'));
+// guided tour: open each numbered tip in turn
+document.getElementById('tour').onclick=()=>{
+  const hs=[...document.querySelectorAll('.hot')];
+  hs[0].closest('.photo-hot').scrollIntoView({behavior:'smooth',block:'center'});
+  hs.forEach((h,i)=>{setTimeout(()=>{hs.forEach(x=>x.classList.remove('open'));h.classList.add('open')},600+i*2200)});
+  setTimeout(()=>hs.forEach(x=>x.classList.remove('open')),600+hs.length*2200);
+};
+// chip link to the damage answer opens it
+document.querySelector('a[href="#faq-damage"]').addEventListener('click',()=>document.getElementById('faq-damage').open=true);
 
 // before/after
 document.querySelectorAll('.ba').forEach(ba=>{
