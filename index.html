@@ -14,6 +14,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+[id]{scroll-margin-top:88px}
 body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -186,6 +187,10 @@ section{padding:120px 0}
 @media(max-width:560px){.services{grid-template-columns:1fr}}
 .svc{background:var(--ink);padding:34px;transition:background .25s}
 .svc:hover{background:#0e1627}
+a.svc{display:flex;flex-direction:column;color:inherit}
+.svc-more{margin-top:auto;padding-top:16px;font-size:14px;font-weight:800;color:var(--accent);transition:transform .2s}
+a.svc:hover .svc-more{transform:translateX(4px)}
+a.svc:hover h4{color:var(--accent)}
 .svc .ic{font-size:30px}
 .svc h4{font-size:20px;margin:16px 0 8px}
 .svc p{color:#a9abb1;font-size:15px}
@@ -444,12 +449,12 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
       <p>Apartments, houses, garages full of boxes, one awkward piano. If it fits in a truck, we've got it.</p>
     </div>
     <div class="services rv">
-      <div class="svc"><div class="ic">🏠</div><h4>Local moves</h4><p>Sacramento, Elk Grove, Roseville, Folsom, Davis — hourly with a clear estimate.</p></div>
-      <div class="svc"><div class="ic">🌉</div><h4>Sacramento ⇄ Bay Area</h4><p>SF, Oakland, San Jose and everything between. Our most-driven route.</p></div>
-      <div class="svc"><div class="ic">🛣️</div><h4>Long distance</h4><p>Oregon, Washington, Nevada, SoCal. Same crew, door to door.</p></div>
-      <div class="svc"><div class="ic">📦</div><h4>Packing & boxes</h4><p>Full or partial packing. We bring boxes, tape, paper and wrap.</p></div>
-      <div class="svc"><div class="ic">🛋️</div><h4>Furniture care</h4><p>Disassembly, blanket wrap, shrink-wrap, reassembly at the new place.</p></div>
-      <div class="svc"><div class="ic">🏢</div><h4>Office & garage</h4><p>Small offices, storage units, garage clean-outs. Weekends available.</p></div>
+      <a class="svc" href="local-moves/"><div class="ic">🏠</div><h4>Local moves</h4><p>Sacramento, Elk Grove, Roseville, Folsom, Davis — hourly with a clear estimate.</p><span class="svc-more">Learn more →</span></a>
+      <a class="svc" href="sacramento-to-bay-area/"><div class="ic">🌉</div><h4>Sacramento ⇄ Bay Area</h4><p>SF, Oakland, San Jose and everything between. Our most-driven route.</p><span class="svc-more">Learn more →</span></a>
+      <a class="svc" href="long-distance/"><div class="ic">🛣️</div><h4>Long distance</h4><p>Oregon, Washington, Nevada, SoCal. Same crew, door to door.</p><span class="svc-more">Learn more →</span></a>
+      <a class="svc" href="packing/"><div class="ic">📦</div><h4>Packing & boxes</h4><p>Full or partial packing. We bring boxes, tape, paper and wrap.</p><span class="svc-more">Learn more →</span></a>
+      <a class="svc" href="furniture-moving/"><div class="ic">🛋️</div><h4>Furniture care</h4><p>Disassembly, blanket wrap, shrink-wrap, reassembly at the new place.</p><span class="svc-more">Learn more →</span></a>
+      <a class="svc" href="office-and-garage/"><div class="ic">🏢</div><h4>Office & garage</h4><p>Small offices, storage units, garage clean-outs. Weekends available.</p><span class="svc-more">Learn more →</span></a>
     </div>
   </div>
 </section>
@@ -673,7 +678,14 @@ document.getElementById('tour').onclick=()=>{
   setTimeout(()=>hs.forEach(x=>x.classList.remove('open')),600+hs.length*2200);
 };
 // chip link to the damage answer opens it
-document.querySelector('a[href="#faq-damage"]').addEventListener('click',()=>document.getElementById('faq-damage').open=true);
+document.querySelector('a[href="#faq-damage"]').addEventListener('click',e=>{
+  e.preventDefault();
+  const d=document.getElementById('faq-damage');
+  d.open=true; d.classList.add('in');
+  const navH=document.getElementById('nav').offsetHeight;
+  scrollTo({top:d.getBoundingClientRect().top+scrollY-navH-16,behavior:'smooth'});
+  history.replaceState(null,'','#faq-damage');
+});
 
 // before/after
 document.querySelectorAll('.ba').forEach(ba=>{

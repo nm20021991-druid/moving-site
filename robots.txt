@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nm20021991-druid.github.io/moving-site/sitemap.xml
