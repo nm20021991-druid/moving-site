@@ -5,8 +5,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 :root{
   color-scheme:dark;
@@ -86,20 +84,12 @@ h1 .line:nth-child(3) span{animation-delay:.24s}
 .quote h3{font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
 .quote h3 small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .map{margin:16px 0;border-radius:14px;background:#070b16;border:1px solid var(--line);overflow:hidden;aspect-ratio:16/10;position:relative}
-.map #lmap{position:absolute;inset:0;background:#070b16}
-.map .leaflet-tile-pane{filter:invert(1) hue-rotate(195deg) brightness(.85) contrast(.9) saturate(.5)}
-.map .leaflet-container{font-family:Inter,system-ui,sans-serif}
-.map .leaflet-control-zoom a{background:#121726;color:var(--paper);border-color:var(--line)}
-.map .leaflet-control-zoom a:hover{background:#1b2236}
-.map .leaflet-control-attribution{background:rgba(7,11,22,.7);color:#6c6f78;font-size:9px}
-.map .leaflet-control-attribution a{color:#8a8d96}
-.map .miles{z-index:500}
-.map-hint{position:absolute;left:10px;bottom:8px;z-index:500;font:600 10px Inter;color:#9a9ca3;background:rgba(7,11,22,.75);padding:3px 8px;border-radius:999px;pointer-events:none}
-.pin-lbl{background:var(--ink)!important;color:var(--paper)!important;border:1px solid var(--accent)!important;border-radius:8px!important;font:700 11px Inter!important;padding:3px 7px!important;box-shadow:none!important}
-.pin-lbl::before{display:none}
-.zone-lbl{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--accent)!important;font:800 10px Inter!important;letter-spacing:.08em;text-transform:uppercase}
-.zone-lbl::before{display:none}
-.truck-ic{font-size:20px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.map svg{width:100%;height:100%;display:block}
+.map .city{fill:#33415e}
+.map .city.on{fill:var(--accent)}
+.map .lbl{fill:#6c6f78;font:600 9px Inter}
+.map .lbl.on{fill:var(--paper)}
+.map .route{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 6}
 .field select optgroup{color:#9a9ca3;font-weight:700}
 .field select option{color:var(--paper);background:#0d0e11}
 /* back to top */
@@ -108,7 +98,7 @@ h1 .line:nth-child(3) span{animation-delay:.24s}
 .totop:hover{transform:translateY(-3px)}
 .totop:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 @media(max-width:700px){.totop{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:46px;height:46px}}
-.map .miles{position:absolute;right:12px;top:10px;font:800 12px Inter;background:var(--accent);color:var(--ink);padding:4px 9px;border-radius:999px}
+.map .miles{position:absolute;left:12px;top:10px;font:800 12px Inter;background:var(--accent);color:var(--ink);padding:4px 9px;border-radius:999px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
 .field select,.field input{width:100%;background:#0a0f1e;border:1px solid var(--line);color:var(--paper);padding:12px;border-radius:10px;font:600 14px Inter;appearance:none}
@@ -314,8 +304,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
     <div class="quote" id="quote">
       <h3>Instant estimate <small>No email needed</small></h3>
       <div class="map">
-        <div id="lmap" aria-label="Route map"></div>
-        <div class="map-hint"><span style="color:var(--accent)">◌</span> Pickup zones · drag &amp; zoom</div>
+        <svg id="mapsvg" viewBox="0 0 400 250" role="img" aria-label="Route map"></svg>
         <div class="miles" id="miles">— mi</div>
       </div>
       <div class="fields">
@@ -592,51 +581,49 @@ fill(from, PICKUP);
 fill(to, {...PICKUP, ...DELIVERY});
 from.value="Sacramento"; to.value="San Francisco";
 
-// ---------- interactive map (Leaflet) ----------
-let lastBounds=null, lmap=null, routeLine=null, pinA=null, pinB=null, truckM=null;
-const ll=n=>L.latLng(C[n][0],C[n][1]);
-function initMap(){
-  if(!window.L) return false;
-  lmap=L.map('lmap',{zoomControl:true,scrollWheelZoom:false,attributionControl:true,worldCopyJump:false}).setView([38.3,-121.8],8);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    maxZoom:12,minZoom:2,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(lmap);
-  lmap.zoomControl.setPosition('bottomright');
-  // pickup zones
-  const zone={color:'#ff5a36',weight:1.5,dashArray:'4 4',fillColor:'#ff5a36',fillOpacity:.10};
-  L.circle([38.62,-121.40],{...zone,radius:42000}).addTo(lmap).bindTooltip('Pickup zone',{direction:'top',className:'pin-lbl'});
-  L.circle([37.75,-122.20],{...zone,radius:55000}).addTo(lmap).bindTooltip('Pickup zone',{direction:'top',className:'pin-lbl'});
-  routeLine=L.polyline([],{color:'#ff5a36',weight:3,dashArray:'7 7',lineCap:'round'}).addTo(lmap);
-  const pin=()=>L.circleMarker([0,0],{radius:6,color:'#fff',weight:2,fillColor:'#ff5a36',fillOpacity:1});
-  pinA=pin().addTo(lmap); pinB=pin().addTo(lmap);
-  pinA.bindTooltip('',{permanent:true,direction:'top',offset:[0,-6],className:'pin-lbl'});
-  pinB.bindTooltip('',{permanent:true,direction:'top',offset:[0,-6],className:'pin-lbl'});
-  truckM=L.marker([0,0],{icon:L.divIcon({className:'',html:'<div class="truck-ic">🚚</div>',iconSize:[22,22],iconAnchor:[11,11]}),interactive:false}).addTo(lmap);
-  // fix size once the card has finished its fade-in
-  setTimeout(()=>{lmap.invalidateSize(false); if(lastBounds) lmap.fitBounds(lastBounds,{maxZoom:9,animate:false});},900);
-  return true;
+// ---------- route map (drawn SVG, Northern California) ----------
+// Box widened east so Reno and Lake Tahoe fit; their labels sit left of the dot.
+const LON0=-123.1, LON1=-119.2, LAT0=37.0, LAT1=39.95;
+const LABELED=["Sacramento","Elk Grove","Roseville","Folsom","Davis","Rocklin","Woodland","Vacaville","Stockton","Napa","Santa Rosa","Walnut Creek","Berkeley","Oakland","San Francisco","San Jose","Lake Tahoe","Reno, NV"];
+function P([la,lo]){ return [(lo-LON0)/(LON1-LON0)*400, (LAT1-la)/(LAT1-LAT0)*250]; }
+function clampEdge([x,y]){
+  const cx=Math.max(14,Math.min(386,x)), cy=Math.max(14,Math.min(236,y));
+  return [cx,cy,(cx!==x||cy!==y)];
 }
-function arc(a,b,n=60){ // gentle curve between two points
-  const [la1,lo1]=C[a],[la2,lo2]=C[b];
-  const mx=(la1+la2)/2, my=(lo1+lo2)/2, dx=la2-la1, dy=lo2-lo1, k=.18;
-  const cx=mx+dy*k, cy=my-dx*k; const pts=[];
-  for(let i=0;i<=n;i++){const t=i/n,u=1-t;pts.push([u*u*la1+2*u*t*cx+t*t*la2,u*u*lo1+2*u*t*cy+t*t*lo2]);}
-  return pts;
+const svg=document.getElementById('mapsvg');
+const ns="http://www.w3.org/2000/svg";
+function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+let route, truck, offLbl; const dots={};
+function initMap(){
+  for(let i=0;i<=400;i+=25) svg.appendChild(el('line',{x1:i,y1:0,x2:i,y2:250,stroke:'#0e1627'}));
+  for(let i=0;i<=250;i+=25) svg.appendChild(el('line',{x1:0,y1:i,x2:400,y2:i,stroke:'#0e1627'}));
+  svg.appendChild(el('path',{d:'M0 175 Q55 170 64 160 Q74 150 88 158 Q97 168 92 185 Q88 205 110 232 L115 250 L0 250Z',fill:'#0f1a2c'}));
+  route=el('path',{class:'route'}); svg.appendChild(route);
+  Object.keys(C).forEach(n=>{
+    const [x,y,off]=clampEdge(P(C[n])); if(off) return;
+    const c=el('circle',{cx:x,cy:y,r:3,class:'city'}); svg.appendChild(c);
+    let t=null;
+    if(LABELED.includes(n)){
+      const right=x>300; // near the east edge: put the label on the left
+      t=el('text',{x:right?x+4:x+6,y:right?y+15:y+3,class:'lbl','text-anchor':right?'end':'start'});
+      t.textContent=n.replace(', NV',''); svg.appendChild(t);
+    }
+    dots[n]=[c,t];
+  });
+  offLbl=el('text',{class:'lbl on','font-size':'10','text-anchor':'end'}); svg.appendChild(offLbl);
+  truck=el('text',{'font-size':'16'}); truck.textContent='🚚'; svg.appendChild(truck);
 }
 function drawRoute(a,b){
-  if(!lmap) return;
-  const pts = a===b ? [C[a],C[b]] : arc(a,b);
-  routeLine.setLatLngs(pts);
-  pinA.setLatLng(C[a]).setTooltipContent(a); pinB.setLatLng(C[b]).setTooltipContent(b);
-  pinB.setStyle({opacity:a===b?0:1,fillOpacity:a===b?0:1});
-  if(a===b) pinB.closeTooltip(); else pinB.openTooltip();
-  lastBounds=L.latLngBounds(pts).pad(.25);
-  lmap.stop(); lmap.invalidateSize(false);
-  lmap.fitBounds(lastBounds,{maxZoom:9,animate:false});
-  cancelAnimationFrame(anim); let s0=null;
-  const step=ts=>{ if(!s0)s0=ts; const p=Math.min(1,(ts-s0)/1600), e=1-Math.pow(1-p,3);
-    truckM.setLatLng(pts[Math.round(e*(pts.length-1))]); if(p<1) anim=requestAnimationFrame(step);};
+  Object.entries(dots).forEach(([n,[c,t]])=>{const on=n===a||n===b;c.classList.toggle('on',on);c.setAttribute('r',on?5:3);if(t)t.classList.toggle('on',on);});
+  const [x1,y1]=clampEdge(P(C[a])), [x2,y2,off]=clampEdge(P(C[b]));
+  offLbl.textContent='';
+  if(off){offLbl.textContent='→ '+b; offLbl.setAttribute('x',Math.min(x2,392)); offLbl.setAttribute('y',y2<24?y2+16:y2-9);}
+  const mx=(x1+x2)/2, my=(y1+y2)/2-Math.max(20,Math.hypot(x2-x1,y2-y1)*.25);
+  route.setAttribute('d',`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`);
+  cancelAnimationFrame(anim); const Lr=route.getTotalLength(); let s0=null;
+  const step=ts=>{ if(!s0)s0=ts; const p=Math.min(1,(ts-s0)/1400), e=1-Math.pow(1-p,3);
+    const pt=route.getPointAtLength(Lr*e); truck.setAttribute('x',pt.x-9); truck.setAttribute('y',pt.y+5);
+    if(p<1) anim=requestAnimationFrame(step);};
   anim=requestAnimationFrame(step);
 }
 
