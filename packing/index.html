@@ -95,7 +95,15 @@ h1 .line:nth-child(3) span{animation-delay:.24s}
 .map .lbl{fill:#6c6f78;font:600 9px Inter}
 .map .lbl.on{fill:var(--paper)}
 .map .route{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 6}
-.map .miles{position:absolute;right:12px;top:10px;font:800 12px Inter;background:var(--accent);color:var(--ink);padding:4px 9px;border-radius:999px}
+.field select optgroup{color:#9a9ca3;font-weight:700}
+.field select option{color:var(--paper);background:#0d0e11}
+/* back to top */
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;background:var(--accent);color:var(--ink);font:800 22px Inter;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+.totop:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+@media(max-width:700px){.totop{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:46px;height:46px}}
+.map .miles{position:absolute;left:12px;top:10px;font:800 12px Inter;background:var(--accent);color:var(--ink);padding:4px 9px;border-radius:999px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
 .field select,.field input{width:100%;background:#0a0f1e;border:1px solid var(--line);color:var(--paper);padding:12px;border-radius:10px;font:600 14px Inter;appearance:none}
@@ -180,7 +188,8 @@ section{padding:120px 0}
 .plan-list li::before{content:"✓";color:var(--accent2);font-weight:800;margin-right:10px}
 .plan-list.big{font-size:16px;gap:14px}
 .plan .btn{justify-content:center;margin-top:auto}
-.ddt{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.ddt{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+@media(max-width:1000px){.ddt{grid-template-columns:1fr}}
 @media(max-width:800px){.ddt{grid-template-columns:1fr}}
 .ddt>div{border:1px solid var(--line);border-radius:18px;padding:24px}
 .ddt b{font-size:17px}
@@ -257,6 +266,43 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
 .rv.in{opacity:1;transform:none}
 
 /* sticky mobile call */
+/* BOOKING POPUP */
+dialog.book{border:0;padding:0;background:transparent;color:var(--paper);max-width:min(560px,94vw);width:100%;max-height:92vh;margin:auto}
+dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
+.book-in{background:linear-gradient(180deg,#1a1c22,#121318);border:1px solid var(--line);border-radius:22px;padding:26px;overflow:auto;max-height:92vh;position:relative}
+.book-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--paper);font:700 18px Inter;cursor:pointer}
+.book-x:hover{border-color:var(--paper)}
+.book h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;padding-right:40px}
+.book .lead{color:#b4b6bc;font-size:14.5px;margin:8px 0 16px}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book-grid .full{grid-column:1/-1}
+@media(max-width:520px){.book-grid{grid-template-columns:1fr}}
+.book .field textarea{width:100%;background:#0d0e11;border:1px solid var(--line);color:var(--paper);padding:12px;border-radius:10px;font:500 14px Inter;resize:vertical;min-height:64px}
+.book .field textarea:focus{outline:none;border-color:var(--accent)}
+.book .field input[type=date]{color-scheme:dark}
+.book .seg{display:flex;gap:6px}
+.book .seg label{flex:1;margin:0;text-transform:none;letter-spacing:0;font:700 13px Inter;color:#cfd0d4;border:1px solid var(--line);border-radius:10px;padding:11px 8px;text-align:center;cursor:pointer;background:#0d0e11}
+.book .seg input{position:absolute;opacity:0;pointer-events:none}
+.book .seg input:checked+span{color:var(--ink)}
+.book .seg label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.book .seg label:has(input:focus-visible){outline:2px solid var(--paper);outline-offset:2px}
+.deposit{margin:16px 0 4px;border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;background:rgba(255,90,54,.06);font-size:13.5px;color:#d7d8dc;line-height:1.5}
+.deposit b{color:var(--paper)}
+.deposit .ex{display:block;margin-top:6px;color:#a9abb1;font-size:12.5px}
+.book .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#cfd0d4;margin:12px 0 4px;cursor:pointer}
+.book .agree input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.book .send{width:100%;justify-content:center;margin-top:12px}
+.book .err{color:#ff8a70;font-size:13px;margin-top:8px;min-height:1em}
+.book .est-line{font-size:13px;color:#cfd0d4;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:12px}
+.book-done{text-align:center;padding:20px 4px}
+.book-done .big{font-size:46px}
+.book-done p{color:#b4b6bc;margin:10px auto 18px;max-width:380px}
+.book-done .btn{justify-content:center}
+.dep-strip{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dep-strip .ic{font-size:30px;flex:none!important;min-width:0!important}
+.dep-strip div{flex:1;min-width:240px}
+.dep-strip b{font-size:17px}
+.dep-strip p{color:#a9abb1;font-size:15px;margin-top:4px}
 .mcall{display:none}
 @media(max-width:700px){.mcall{display:flex;position:fixed;bottom:14px;left:14px;right:14px;z-index:60;justify-content:center}}
 
@@ -303,7 +349,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
       <a href="../#work">Our work</a><a href="../#pricing">Pricing</a><a href="../#services">Services</a><a href="../#area">Service area</a><a href="../#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a class="phone" href="tel:+19160000000">(916) 000-0000</a>
+      <a class="phone" href="tel:+19169409444">(916) 940-9444</a>
       <a class="btn btn-amber" href="../#contact" style="padding:11px 18px">Book a move</a>
     </div>
   </div>
@@ -317,7 +363,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
       <a href="../#contact" class="btn btn-amber btn-big">📞&nbsp; Book your move</a>
       <a href="../#quote" class="btn btn-ghost">Try the price calculator</a>
     </div>
-    <p class="hero-phone">Or call / text <a href="tel:+19160000000">(916) 000-0000</a></p>
+    <p class="hero-phone">Or call / text <a href="tel:+19169409444">(916) 940-9444</a></p>
   </div>
 </header>
 <main class="wrap svc-body">
@@ -348,9 +394,10 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
   <h3>Hourly rates</h3>
   <div class="rate"><span>2 movers + truck</span><b>$110<small>/hr</small></b></div>
   <div class="rate"><span>3 movers + truck</span><b>$150<small>/hr</small></b></div>
+  <div class="rate"><span>4 movers + truck</span><b>$190<small>/hr</small></b></div>
   <div class="rate"><span>2 movers, labor only</span><b>$90<small>/hr</small></b></div>
   <div class="rate"><span>3 movers, labor only</span><b>$130<small>/hr</small></b></div>
-  <p>3-hour minimum. Moves over 10 miles use Double Drive Time. Pads, shrink wrap, tape and equipment included.</p>
+  <p>3-hour minimum. With our truck, moves of 10–100 miles use Double Drive Time; over 100 miles you pay loading and unloading time plus $5.50 per mile. Labor only has no Double Drive Time. Pads, shrink wrap, tape and equipment included.</p>
   <a class="btn btn-amber btn-big" href="../#contact">📞&nbsp; Book your move</a>
 </div>
   </aside>
@@ -371,12 +418,12 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
       <h2 class="display">Let's get<br>you moved.</h2>
       <p>Call or text us where you're moving. We'll go over the details and give you an exact price, usually the same day.</p>
       <div class="cta-btns">
-        <a class="btn btn-big" href="tel:+19160000000">📞&nbsp; Call (916) 000-0000</a>
-        <a class="btn btn-big btn-ghost" href="sms:+19160000000">💬&nbsp; Text us</a>
+        <a class="btn btn-big" href="tel:+19169409444">📞&nbsp; Call (916) 940-9444</a>
+        <a class="btn btn-big btn-ghost" href="sms:+19169409444">💬&nbsp; Text us</a>
       </div>
     </div>
   </div>
 </section>
 <footer><div class="wrap foot"><a href="../" class="logo"><span class="logo-box">S</span><span class="logo-name">Swift Haulers<small>Moving</small></span></a><div>Sacramento, CA · We pay for anything we damage</div><div>© 2026</div></div></footer>
-<a class="btn btn-amber mcall" href="tel:+19160000000">📞&nbsp; Call for a free quote</a>
+<a class="btn btn-amber mcall" href="tel:+19169409444">📞&nbsp; Call for a free quote</a>
 </body></html>
