@@ -183,7 +183,8 @@ section{padding:120px 0}
 .plan-list li::before{content:"✓";color:var(--accent2);font-weight:800;margin-right:10px}
 .plan-list.big{font-size:16px;gap:14px}
 .plan .btn{justify-content:center;margin-top:auto}
-.ddt{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.ddt{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+@media(max-width:1000px){.ddt{grid-template-columns:1fr}}
 @media(max-width:800px){.ddt{grid-template-columns:1fr}}
 .ddt>div{border:1px solid var(--line);border-radius:18px;padding:24px}
 .ddt b{font-size:17px}
@@ -293,7 +294,7 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 .book-done p{color:#b4b6bc;margin:10px auto 18px;max-width:380px}
 .book-done .btn{justify-content:center}
 .dep-strip{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.dep-strip .ic{font-size:30px}
+.dep-strip .ic{font-size:30px;flex:none!important;min-width:0!important}
 .dep-strip div{flex:1;min-width:240px}
 .dep-strip b{font-size:17px}
 .dep-strip p{color:#a9abb1;font-size:15px;margin-top:4px}
@@ -456,6 +457,7 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
         <p class="plan-sub">We bring the truck, the crew and all the gear.</p>
         <div class="rate"><span>2 movers</span><b>$110<small>/hr</small></b></div>
         <div class="rate"><span>3 movers</span><b>$150<small>/hr</small></b></div>
+        <div class="rate"><span>4 movers</span><b>$190<small>/hr</small></b></div>
         <ul class="plan-list"><li>3-hour minimum</li><li>No truck, gas or equipment fees</li></ul>
         <a href="#contact" class="btn btn-amber" data-book data-svc="truck">Book movers + truck</a>
       </div>
@@ -464,6 +466,7 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
         <p class="plan-sub">You rent the truck or pod. We load, unload and do the heavy lifting.</p>
         <div class="rate"><span>2 movers</span><b>$90<small>/hr</small></b></div>
         <div class="rate"><span>3 movers</span><b>$130<small>/hr</small></b></div>
+        <div class="rate"><span>4 movers</span><b>$170<small>/hr</small></b></div>
         <ul class="plan-list"><li>3-hour minimum</li><li>No equipment fees</li></ul>
         <a href="#contact" class="btn btn-ghost" data-book data-svc="labor">Book labor only</a>
       </div>
@@ -480,7 +483,8 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
       </div>
     </div>
     <div class="ddt rv">
-      <div><b>Double Drive Time (DDT)</b><p>For moves over 10 miles, the driving time between pickup and drop-off is billed at double. This is standard practice for California movers and covers the crew's return trip. Example: a 1-hour drive is billed as 2 hours.</p></div>
+      <div><b>Double Drive Time · 10–100 miles</b><p>For moves over 10 miles, the drive between pickup and drop-off is billed at double the time. It covers the crew's trip back and is standard for California movers. Example: a 1-hour drive is billed as 2 hours. Under 10 miles, the drive is billed as is.</p></div>
+      <div><b>Long distance · over 100 miles</b><p>No hourly charge for the road. You pay the hourly rate for loading and unloading only, plus $5.50 per mile. Example: 3 movers, 3 hrs loading + 2 hrs unloading, 150 miles = 5 × $150 + 150 × $5.50 = $1,575.</p></div>
       <div><b>No surprises</b><p>Boxes, extra materials or special items (piano, safe, gun safe) are discussed and priced with you before the move, never added after.</p></div>
     </div>
     <div class="dep-strip rv">
@@ -563,11 +567,11 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
     <div class="sec-head rv"><h2 class="display">Questions<span class="hl">?</span></h2></div>
     <details id="faq-damage"><summary>What if something gets damaged?</summary><p>We pay for it. If anything we move gets damaged, tell us and we'll repair it or cover the cost. So far, we haven't had to.</p></details>
     <details><summary>Do I need to pay a deposit?</summary><p>Yes, $100 to reserve your date. It holds the crew and truck for you, so nobody else gets that slot. The $100 is taken off your final bill (a $1,000 move means $900 on moving day). It's non-refundable if you cancel, because we turn other customers away for your date.</p></details>
-    <details><summary>How much does a move cost?</summary><p>We charge by the hour: $110/hr for 2 movers with a truck, $150/hr for 3. Labor only (your truck) is $90/hr and $130/hr. There's a 3-hour minimum, and Double Drive Time applies to moves over 10 miles. Long-distance moves get a fixed total. Use the estimator at the top for a ballpark.</p></details>
+    <details><summary>How much does a move cost?</summary><p>We charge by the hour. With our truck: $110/hr for 2 movers, $150/hr for 3, $190/hr for 4. Labor only (your truck): $90, $130 and $170/hr. There's a 3-hour minimum. Moves of 10–100 miles have Double Drive Time. Over 100 miles, you pay for loading and unloading time plus $5.50 per mile, and the drive itself isn't billed by the hour. Use the estimator at the top for a ballpark.</p></details>
     <details><summary>Do you move from San Francisco to Sacramento too?</summary><p>Yes — both directions. Sacramento ⇄ Bay Area is our most common route.</p></details>
     <details><summary>Do you do long-distance moves out of California?</summary><p>Yes, to any state. We pick up in the Sacramento area or the Bay Area and deliver anywhere in the US. Same crew from pickup to delivery. We've already moved families to Washington, Oregon and Nevada. We don't pick up outside Northern California.</p></details>
     <details><summary>Is wrapping furniture extra?</summary><p>No. Moving pads, unlimited shrink wrap and tape, disassembly and reassembly, and TV unmounting are all included in the hourly rate.</p></details>
-    <details><summary>What is Double Drive Time?</summary><p>For moves over 10 miles, the drive between your old and new place is billed at twice the actual time. It covers the crew's trip back and is standard for California movers. Moves under 10 miles don't have it.</p></details>
+    <details><summary>What is Double Drive Time?</summary><p>For moves of 10 to 100 miles, the drive between your old and new place is billed at twice the actual time. It covers the crew's trip back and is standard for California movers. Under 10 miles there's no doubling. Over 100 miles there's no drive-time charge at all: you pay $5.50 per mile instead, plus loading and unloading time.</p></details>
     <details><summary>How far ahead should I book?</summary><p>1–2 weeks is ideal. End of month and weekends go fast — call and we'll try to fit you in.</p></details>
   </div>
 </section>
@@ -718,8 +722,9 @@ function miles(a,b){
 }
 let size=2, truckOn=1, anim;
 // crew size and typical on-site hours per home size
-const SZ=[{m:2,h:3},{m:2,h:4.5},{m:3,h:5},{m:3,h:7},{m:3,h:9}];
-const RATE={1:{2:110,3:150},0:{2:90,3:130}}; // [withTruck][movers] $/hour
+const SZ=[{m:2,h:3},{m:2,h:4.5},{m:3,h:5},{m:3,h:7},{m:4,h:8}]; // h = loading + unloading
+const RATE={1:{2:110,3:150,4:190},0:{2:90,3:130,4:170}}; // [withTruck][movers] $/hour
+const PER_MILE=5.5; // over 100 mi, instead of drive time
 const MIN_H=3;
 const HOME=['Studio','1 BR','2 BR','3 BR','4 BR+'];
 let est=null;
@@ -732,18 +737,28 @@ function update(){
   // price
   const s0=SZ[size]; const crew=s0.m; const rate=RATE[truckOn][crew];
   const pnote=document.getElementById('pnote');
-  if(mi>200){
-    countTo(document.getElementById('price'),'Flat quote');
-    document.getElementById('crew').textContent=`Long distance · ${mi} mi`;
-    pnote.textContent='Long-distance moves get a fixed total: price depends on the load, not the clock. Call or text and we\'ll quote it the same day.';
-    est={route:`${a} → ${b}`,home:HOME[size],price:'flat quote by phone'};
+  const r=v=>'$'+(Math.round(v/10)*10).toLocaleString('en-US');
+  const onsite=Math.max(MIN_H, s0.h);
+  if(mi>100 && !truckOn){
+    countTo(document.getElementById('price'),'Call us');
+    document.getElementById('crew').textContent=`Labor only · ${mi} mi`;
+    pnote.textContent='For long-distance labor-only jobs we plan crews at both ends. Call or text and we\'ll price it the same day.';
+    est={route:`${a} → ${b}`,home:HOME[size],price:'quote by phone'};
     return;
   }
-  const driveH = mi/45;                       // one-way drive between pickup and drop-off
-  const billedDrive = mi>10 ? driveH*2 : driveH; // Double Drive Time over 10 mi
+  if(mi>100){
+    // long distance: hourly for loading + unloading, plus per mile; the drive isn't billed by the hour
+    const miles=mi*PER_MILE, low=rate*onsite*0.9+miles, high=rate*onsite*1.15+miles;
+    countTo(document.getElementById('price'), r(low)+'–'+r(high));
+    document.getElementById('crew').textContent=`${crew} movers + truck · ~${Math.round(onsite)} hrs × $${rate} + ${mi} mi × $${PER_MILE.toFixed(2)}`;
+    est={route:`${a} → ${b}`,home:HOME[size],price:r(low)+'–'+r(high)};
+    pnote.textContent='Long distance: loading and unloading time + $5.50 per mile. No charge for drive time.';
+    return;
+  }
+  const driveH = mi/45;                           // one-way drive between pickup and drop-off
+  const billedDrive = mi>10 ? driveH*2 : driveH;  // Double Drive Time for 10–100 mi
   const hrs = Math.max(MIN_H, s0.h + billedDrive);
   const low=rate*hrs*0.9, high=rate*hrs*1.15;
-  const r=v=>'$'+(Math.round(v/10)*10).toLocaleString('en-US');
   countTo(document.getElementById('price'), r(low)+'–'+r(high));
   document.getElementById('crew').textContent=`${crew} movers${truckOn?' + truck':''} · $${rate}/hr · ~${Math.round(hrs)} hrs`;
   est={route:`${a} → ${b}`,home:HOME[size],price:r(low)+'–'+r(high)};
