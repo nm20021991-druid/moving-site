@@ -260,6 +260,43 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
 .rv.in{opacity:1;transform:none}
 
 /* sticky mobile call */
+/* BOOKING POPUP */
+dialog.book{border:0;padding:0;background:transparent;color:var(--paper);max-width:min(560px,94vw);width:100%;max-height:92vh;margin:auto}
+dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
+.book-in{background:linear-gradient(180deg,#1a1c22,#121318);border:1px solid var(--line);border-radius:22px;padding:26px;overflow:auto;max-height:92vh;position:relative}
+.book-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--paper);font:700 18px Inter;cursor:pointer}
+.book-x:hover{border-color:var(--paper)}
+.book h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;padding-right:40px}
+.book .lead{color:#b4b6bc;font-size:14.5px;margin:8px 0 16px}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book-grid .full{grid-column:1/-1}
+@media(max-width:520px){.book-grid{grid-template-columns:1fr}}
+.book .field textarea{width:100%;background:#0d0e11;border:1px solid var(--line);color:var(--paper);padding:12px;border-radius:10px;font:500 14px Inter;resize:vertical;min-height:64px}
+.book .field textarea:focus{outline:none;border-color:var(--accent)}
+.book .field input[type=date]{color-scheme:dark}
+.book .seg{display:flex;gap:6px}
+.book .seg label{flex:1;margin:0;text-transform:none;letter-spacing:0;font:700 13px Inter;color:#cfd0d4;border:1px solid var(--line);border-radius:10px;padding:11px 8px;text-align:center;cursor:pointer;background:#0d0e11}
+.book .seg input{position:absolute;opacity:0;pointer-events:none}
+.book .seg input:checked+span{color:var(--ink)}
+.book .seg label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.book .seg label:has(input:focus-visible){outline:2px solid var(--paper);outline-offset:2px}
+.deposit{margin:16px 0 4px;border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;background:rgba(255,90,54,.06);font-size:13.5px;color:#d7d8dc;line-height:1.5}
+.deposit b{color:var(--paper)}
+.deposit .ex{display:block;margin-top:6px;color:#a9abb1;font-size:12.5px}
+.book .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#cfd0d4;margin:12px 0 4px;cursor:pointer}
+.book .agree input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.book .send{width:100%;justify-content:center;margin-top:12px}
+.book .err{color:#ff8a70;font-size:13px;margin-top:8px;min-height:1em}
+.book .est-line{font-size:13px;color:#cfd0d4;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:12px}
+.book-done{text-align:center;padding:20px 4px}
+.book-done .big{font-size:46px}
+.book-done p{color:#b4b6bc;margin:10px auto 18px;max-width:380px}
+.book-done .btn{justify-content:center}
+.dep-strip{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dep-strip .ic{font-size:30px}
+.dep-strip div{flex:1;min-width:240px}
+.dep-strip b{font-size:17px}
+.dep-strip p{color:#a9abb1;font-size:15px;margin-top:4px}
 .mcall{display:none}
 @media(max-width:700px){.mcall{display:flex;position:fixed;bottom:14px;left:14px;right:14px;z-index:60;justify-content:center}}
 </style>
@@ -272,7 +309,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
     </div>
     <div class="nav-cta">
       <a class="phone" href="tel:+19160000000">(916) 000-0000</a>
-      <a class="btn btn-amber" href="#contact" style="padding:11px 18px">Book a move</a>
+      <a class="btn btn-amber" href="#contact" data-book style="padding:11px 18px">Book a move</a>
     </div>
   </div>
 </nav>
@@ -283,7 +320,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
   <div class="wrap hero-grid">
     <div>
       <div class="badge-row">
-        <a class="chip" href="#contact"><span class="dot"></span>Booking this week →</a>
+        <a class="chip" href="#contact" data-book><span class="dot"></span>Booking this week →</a>
         <a class="chip" href="#faq-damage">🛡️ We pay for anything we damage</a>
         <a class="chip" href="#area">📍 Pickup Sac &amp; Bay Area · Deliver to any state</a>
       </div>
@@ -294,7 +331,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
       </h1>
       <p class="hero-sub">Sacramento movers who pack a truck like it's Tetris and treat your couch like it's theirs. Across town, to San Francisco, or all the way to Washington.</p>
       <div class="hero-actions">
-        <a href="#contact" class="btn btn-amber btn-big">📞&nbsp; Book your move</a>
+        <a href="#contact" class="btn btn-amber btn-big" data-book>📅&nbsp; Book your move</a>
         <a href="#quote" class="btn btn-ghost">Try the price calculator</a>
       </div>
       <p class="hero-phone">Or call / text <a href="tel:+19160000000">(916) 000-0000</a></p>
@@ -323,7 +360,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
           <div class="price" id="price">$—</div>
           <div class="price-note" id="pnote">Estimate. You pay for actual time, 3-hour minimum.</div>
         </div>
-        <a href="#contact" class="btn btn-amber" id="exactBtn">Get my exact price →</a>
+        <a href="#contact" class="btn btn-amber" id="exactBtn" data-book data-est>Get my exact price →</a>
       </div>
       <p class="calc-honest">This is a rough estimate, not a booking. We confirm the exact price with you by phone or text first.</p>
       </div>
@@ -420,7 +457,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
         <div class="rate"><span>2 movers</span><b>$110<small>/hr</small></b></div>
         <div class="rate"><span>3 movers</span><b>$150<small>/hr</small></b></div>
         <ul class="plan-list"><li>3-hour minimum</li><li>No truck, gas or equipment fees</li></ul>
-        <a href="#contact" class="btn btn-amber">Book movers + truck</a>
+        <a href="#contact" class="btn btn-amber" data-book data-svc="truck">Book movers + truck</a>
       </div>
       <div class="plan rv">
         <h3>Labor only</h3>
@@ -428,7 +465,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
         <div class="rate"><span>2 movers</span><b>$90<small>/hr</small></b></div>
         <div class="rate"><span>3 movers</span><b>$130<small>/hr</small></b></div>
         <ul class="plan-list"><li>3-hour minimum</li><li>No equipment fees</li></ul>
-        <a href="#contact" class="btn btn-ghost">Book labor only</a>
+        <a href="#contact" class="btn btn-ghost" data-book data-svc="labor">Book labor only</a>
       </div>
       <div class="plan included rv">
         <h3>Included in every rate</h3>
@@ -445,6 +482,11 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
     <div class="ddt rv">
       <div><b>Double Drive Time (DDT)</b><p>For moves over 10 miles, the driving time between pickup and drop-off is billed at double. This is standard practice for California movers and covers the crew's return trip. Example: a 1-hour drive is billed as 2 hours.</p></div>
       <div><b>No surprises</b><p>Boxes, extra materials or special items (piano, safe, gun safe) are discussed and priced with you before the move, never added after.</p></div>
+    </div>
+    <div class="dep-strip rv">
+      <div class="ic">📅</div>
+      <div><b>$100 deposit reserves your date</b><p>Once we agree on the details, a $100 deposit locks in your crew and truck for that day. It isn't an extra fee: it comes off your total. Move costs $1,000? You pay $900 on moving day. The deposit is non-refundable if you cancel.</p></div>
+      <a href="#contact" class="btn btn-amber" data-book>Reserve my date</a>
     </div>
   </div>
 </section>
@@ -520,6 +562,7 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
   <div class="wrap faq">
     <div class="sec-head rv"><h2 class="display">Questions<span class="hl">?</span></h2></div>
     <details id="faq-damage"><summary>What if something gets damaged?</summary><p>We pay for it. If anything we move gets damaged, tell us and we'll repair it or cover the cost. So far, we haven't had to.</p></details>
+    <details><summary>Do I need to pay a deposit?</summary><p>Yes, $100 to reserve your date. It holds the crew and truck for you, so nobody else gets that slot. The $100 is taken off your final bill (a $1,000 move means $900 on moving day). It's non-refundable if you cancel, because we turn other customers away for your date.</p></details>
     <details><summary>How much does a move cost?</summary><p>We charge by the hour: $110/hr for 2 movers with a truck, $150/hr for 3. Labor only (your truck) is $90/hr and $130/hr. There's a 3-hour minimum, and Double Drive Time applies to moves over 10 miles. Long-distance moves get a fixed total. Use the estimator at the top for a ballpark.</p></details>
     <details><summary>Do you move from San Francisco to Sacramento too?</summary><p>Yes — both directions. Sacramento ⇄ Bay Area is our most common route.</p></details>
     <details><summary>Do you do long-distance moves out of California?</summary><p>Yes, to any state. We pick up in the Sacramento area or the Bay Area and deliver anywhere in the US. Same crew from pickup to delivery. We've already moved families to Washington, Oregon and Nevada. We don't pick up outside Northern California.</p></details>
@@ -541,7 +584,8 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
         <span>Nothing is booked yet. We'll confirm the exact price with you.</span>
       </div>
       <div class="cta-btns">
-        <a class="btn btn-big" href="tel:+19160000000">📞&nbsp; Call (916) 000-0000</a>
+        <a class="btn btn-big" href="#contact" data-book>📅&nbsp; Request a call back</a>
+        <a class="btn btn-big btn-ghost" href="tel:+19160000000">📞&nbsp; Call (916) 000-0000</a>
         <a class="btn btn-big btn-ghost" id="smsBtn" href="sms:+19160000000">💬&nbsp; Text us</a>
       </div>
     </div>
@@ -549,6 +593,46 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
 </section>
 
 <footer><div class="wrap foot"><div class="logo"><span class="logo-box">S</span><span class="logo-name">Swift Haulers<small>Moving</small></span></div><div>Sacramento, CA · We pay for anything we damage</div><div>© 2026</div></div></footer>
+
+<dialog class="book" id="book" aria-labelledby="bookTitle">
+  <div class="book-in">
+    <button class="book-x" id="bookClose" aria-label="Close">✕</button>
+    <form id="bookForm" novalidate>
+      <h3 id="bookTitle">Book your move</h3>
+      <p class="lead">Leave your details and we'll call or text you back, usually within the hour. Nothing is charged now.</p>
+      <div class="est-line" id="bkEst" hidden></div>
+      <div class="book-grid">
+        <div class="field"><label for="bkName">Your name *</label><input id="bkName" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="bkPhone">Phone *</label><input id="bkPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(916) 555-0123" required></div>
+        <div class="field"><label for="bkDate">Moving date *</label><input id="bkDate" name="date" type="date" required></div>
+        <div class="field"><label for="bkSize">Home size</label><select id="bkSize" name="size"><option>Studio</option><option>1 BR</option><option selected>2 BR</option><option>3 BR</option><option>4 BR+</option><option>Office / garage / few items</option></select></div>
+        <div class="field"><label for="bkFrom">Pickup *</label><select id="bkFrom" name="from"></select></div>
+        <div class="field"><label for="bkTo">Moving to *</label><select id="bkTo" name="to"></select></div>
+        <div class="field full"><label>Service</label>
+          <div class="seg"><label><input type="radio" name="service" value="Movers + truck" checked><span>Movers + truck</span></label><label><input type="radio" name="service" value="Labor only"><span>Labor only</span></label></div>
+        </div>
+        <div class="field full"><label>How should we reach you?</label>
+          <div class="seg"><label><input type="radio" name="contact" value="Call" checked><span>📞 Call me</span></label><label><input type="radio" name="contact" value="Text"><span>💬 Text me</span></label></div>
+        </div>
+        <div class="field full"><label for="bkNotes">Anything we should know?</label><textarea id="bkNotes" name="notes" placeholder="Stairs, elevator, piano, gun safe, storage unit…"></textarea></div>
+      </div>
+      <div class="deposit">
+        <b>📅 $100 deposit reserves your date.</b> After we confirm the details by phone, we'll send you a payment link. The $100 comes off your final bill and is non-refundable if you cancel.
+        <span class="ex">Example: $1,000 move − $100 deposit = $900 paid on moving day.</span>
+      </div>
+      <label class="agree"><input type="checkbox" id="bkAgree" required> I understand the $100 deposit is needed to reserve my date.</label>
+      <div class="err" id="bkErr" role="alert"></div>
+      <button class="btn btn-amber btn-big send" type="submit" id="bkSend">Send my request</button>
+    </form>
+    <div class="book-done" id="bookDone" hidden>
+      <div class="big">✅</div>
+      <h3 id="doneTitle">Request received</h3>
+      <p id="doneTxt">Thanks! We'll contact you shortly to confirm the price and send the $100 deposit link to reserve your date.</p>
+      <a class="btn btn-amber" id="doneSms" href="sms:+19160000000" hidden>💬 Send my request by text</a>
+      <button class="btn btn-ghost" type="button" id="doneClose" style="margin-top:10px">Close</button>
+    </div>
+  </div>
+</dialog>
 
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
 
@@ -665,16 +749,7 @@ function update(){
   est={route:`${a} → ${b}`,home:HOME[size],price:r(low)+'–'+r(high)};
   pnote.textContent = mi>10 ? 'Estimate incl. Double Drive Time. You pay for actual time, 3-hour minimum.' : 'Estimate. You pay for actual time, 3-hour minimum.';
 }
-// hand the estimate to the contact block
-function showEstimate(){
-  if(!est) return;
-  const box=document.getElementById('myest');
-  document.getElementById('myestTxt').textContent=`${est.route} · ${est.home} · ${truckOn?'movers + truck':'labor only'} · ${est.price}`;
-  box.hidden=false;
-  const msg=`Hi! I'd like an exact price for my move: ${est.route}, ${est.home}, ${truckOn?'movers + truck':'labor only'}. Website estimate: ${est.price}.`;
-  document.getElementById('smsBtn').href='sms:+19160000000?&body='+encodeURIComponent(msg);
-}
-document.getElementById('exactBtn').addEventListener('click',showEstimate);
+
 function countTo(node,txt){node.animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350});node.textContent=txt;}
 from.onchange=to.onchange=update;
 document.querySelectorAll('#truckmode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#truckmode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');truckOn=+b.dataset.t;update();});
@@ -686,6 +761,65 @@ update();
 const mq=document.getElementById('mq');
 const list=["Sacramento","San Francisco","Roseville","Oakland","Folsom","San Jose","Elk Grove","Davis","Berkeley","Lake Tahoe","Reno","Seattle"];
 mq.innerHTML=[...list,...list].map(c=>`<span>${c} <b>✦</b></span>`).join('');
+
+// ---------- booking popup ----------
+// Where requests go. Put the business email here to receive them (FormSubmit, free).
+// Empty = requests are sent as a prefilled text message to the business phone.
+const LEAD_EMAIL = '';
+const BIZ_PHONE = '+19160000000';
+const dlg=document.getElementById('book'), bform=document.getElementById('bookForm'), bdone=document.getElementById('bookDone');
+fill(document.getElementById('bkFrom'), PICKUP);
+fill(document.getElementById('bkTo'), {...PICKUP, ...DELIVERY});
+document.getElementById('bkDate').min=new Date().toISOString().slice(0,10);
+function openBook(btn){
+  bform.hidden=false; bdone.hidden=true; document.getElementById('bkErr').textContent='';
+  // carry over what the visitor picked in the calculator
+  document.getElementById('bkFrom').value=from.value;
+  document.getElementById('bkTo').value=to.value;
+  document.getElementById('bkSize').value=HOME[size];
+  const svc = btn&&btn.dataset.svc ? btn.dataset.svc : (truckOn?'truck':'labor');
+  bform.querySelector(`input[name=service][value="${svc==='truck'?'Movers + truck':'Labor only'}"]`).checked=true;
+  const estLine=document.getElementById('bkEst');
+  if(btn&&btn.hasAttribute('data-est')&&est){estLine.textContent=`Your estimate: ${est.route} · ${est.home} · ${est.price}`;estLine.hidden=false;}
+  else estLine.hidden=true;
+  if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');
+  setTimeout(()=>document.getElementById('bkName').focus(),50);
+}
+function closeBook(){ if(dlg.open) dlg.close(); }
+document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openBook(b);}));
+document.getElementById('bookClose').onclick=closeBook;
+document.getElementById('doneClose').onclick=closeBook;
+dlg.addEventListener('click',e=>{ if(e.target===dlg) closeBook(); }); // click on the dark backdrop
+bform.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=new FormData(bform), err=document.getElementById('bkErr');
+  const d=Object.fromEntries(f.entries());
+  if(!d.name.trim()) return err.textContent='Please enter your name.', document.getElementById('bkName').focus();
+  if((d.phone.match(/\d/g)||[]).length<10) return err.textContent='Please enter a phone number with area code, e.g. (916) 555-0123.', document.getElementById('bkPhone').focus();
+  if(!d.date) return err.textContent='Please pick your moving date (a rough date is fine).', document.getElementById('bkDate').focus();
+  if(!document.getElementById('bkAgree').checked) return err.textContent='Please tick the box about the $100 deposit.';
+  err.textContent='';
+  const summary=`New move request\n${d.name}, ${d.phone} (prefers: ${d.contact})\nDate: ${d.date}\n${d.from} → ${d.to}\n${d.size}, ${d.service}${d.notes?'\nNotes: '+d.notes:''}`;
+  const send=document.getElementById('bkSend'); send.disabled=true; send.textContent='Sending…';
+  let sent=false;
+  if(LEAD_EMAIL){
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/'+LEAD_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:`Move request: ${d.from} → ${d.to}, ${d.date}`,...d})});
+      sent=r.ok;
+    }catch(_){ sent=false; }
+  }
+  send.disabled=false; send.textContent='Send my request';
+  const sms=document.getElementById('doneSms');
+  sms.href=`sms:${BIZ_PHONE}?&body=`+encodeURIComponent(summary);
+  if(sent){
+    document.getElementById('doneTxt').textContent=`Thanks, ${d.name.split(' ')[0]}! We'll ${d.contact==='Text'?'text':'call'} you shortly at ${d.phone} to confirm the price and send the $100 deposit link.`;
+    sms.hidden=true; document.getElementById('doneTitle').textContent='Request received';
+  }else{
+    document.getElementById('doneTxt').textContent=`Almost done, ${d.name.split(' ')[0]}. Tap the button to send your request to us by text. We'll reply to confirm the price and send the $100 deposit link.`;
+    sms.hidden=false; document.getElementById('doneTitle').textContent='One last tap';
+  }
+  bform.hidden=true; bdone.hidden=false;
+});
 
 // nav + back-to-top
 const totop=document.getElementById('totop');
