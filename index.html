@@ -131,7 +131,8 @@ section{padding:120px 0}
 .hot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--accent);color:var(--ink);font:800 14px Inter;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 6px rgba(255,90,54,.25);animation:ring 2.4s infinite}
 @keyframes ring{50%{box-shadow:0 0 0 12px rgba(255,90,54,.08)}}
 .hot .tip{position:absolute;left:40px;top:50%;transform:translateY(-50%) scale(.9);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);border:1px solid var(--accent);padding:10px 12px;border-radius:10px;width:200px;font:600 13px/1.35 Inter;transition:.2s}
-.hot:hover .tip,.hot.open .tip{opacity:1;transform:translateY(-50%) scale(1)}
+.hot.open .tip{opacity:1;transform:translateY(-50%) scale(1)}
+@media(hover:hover){.hot:hover .tip{opacity:1;transform:translateY(-50%) scale(1)}}
 .hot .tip.left{left:auto;right:40px}
 .tour{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-family:Inter}
 .tour:hover{border-color:var(--accent)}
@@ -264,12 +265,14 @@ footer{padding:50px 0;color:var(--muted);font-size:14px}
 /* BOOKING POPUP */
 dialog.book{border:0;padding:0;background:transparent;color:var(--paper);max-width:min(560px,94vw);width:100%;max-height:92vh;margin:auto}
 dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
-.book-in{background:linear-gradient(180deg,#1a1c22,#121318);border:1px solid var(--line);border-radius:22px;padding:26px;overflow:auto;max-height:92vh;position:relative}
+.book-in{overflow-x:hidden;background:linear-gradient(180deg,#1a1c22,#121318);border:1px solid var(--line);border-radius:22px;padding:26px;overflow:auto;max-height:92vh;position:relative}
 .book-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--paper);font:700 18px Inter;cursor:pointer}
 .book-x:hover{border-color:var(--paper)}
 .book h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;padding-right:40px}
 .book .lead{color:#b4b6bc;font-size:14.5px;margin:8px 0 16px}
 .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book-grid>*{min-width:0}
+.book .field input,.book .field select{max-width:100%;min-width:0}
 .book-grid .full{grid-column:1/-1}
 @media(max-width:520px){.book-grid{grid-template-columns:1fr}}
 .book .field textarea{width:100%;background:#0d0e11;border:1px solid var(--line);color:var(--paper);padding:12px;border-radius:10px;font:500 14px Inter;resize:vertical;min-height:64px}
@@ -277,7 +280,8 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 .book .field input[type=date]{color-scheme:dark}
 .book .seg{display:flex;gap:6px}
 .book .seg label{flex:1;margin:0;text-transform:none;letter-spacing:0;font:700 13px Inter;color:#cfd0d4;border:1px solid var(--line);border-radius:10px;padding:11px 8px;text-align:center;cursor:pointer;background:#0d0e11}
-.book .seg input{position:absolute;opacity:0;pointer-events:none}
+.book .seg label{position:relative;overflow:hidden}
+.book .seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .book .seg input:checked+span{color:var(--ink)}
 .book .seg label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .book .seg label:has(input:focus-visible){outline:2px solid var(--paper);outline-offset:2px}
@@ -849,13 +853,25 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*80+'ms';io.observe(e)});
 
 // hotspots tap on mobile
-document.querySelectorAll('.hot').forEach(h=>h.onclick=()=>h.classList.toggle('open'));
+let tipTimer=null, tourTimers=[];
+const hots=[...document.querySelectorAll('.hot')];
+function closeTips(){ hots.forEach(x=>x.classList.remove('open')); clearTimeout(tipTimer); }
+hots.forEach(h=>h.addEventListener('click',e=>{
+  e.stopPropagation();
+  tourTimers.forEach(clearTimeout); tourTimers=[];
+  const was=h.classList.contains('open');
+  closeTips();
+  if(!was){ h.classList.add('open'); tipTimer=setTimeout(closeTips,4000); }
+}));
+document.addEventListener('click',e=>{ if(!e.target.closest('.hot')) closeTips(); });
+addEventListener('scroll',()=>{ if(hots.some(h=>h.classList.contains('open')) && !tourTimers.length) closeTips(); },{passive:true});
 // guided tour: open each numbered tip in turn
 document.getElementById('tour').onclick=()=>{
   const hs=[...document.querySelectorAll('.hot')];
   hs[0].closest('.photo-hot').scrollIntoView({behavior:'smooth',block:'center'});
-  hs.forEach((h,i)=>{setTimeout(()=>{hs.forEach(x=>x.classList.remove('open'));h.classList.add('open')},600+i*2200)});
-  setTimeout(()=>hs.forEach(x=>x.classList.remove('open')),600+hs.length*2200);
+  tourTimers.forEach(clearTimeout); closeTips();
+  tourTimers=hs.map((h,i)=>setTimeout(()=>{hs.forEach(x=>x.classList.remove('open'));h.classList.add('open')},600+i*2200));
+  tourTimers.push(setTimeout(()=>{closeTips();tourTimers=[];},600+hs.length*2200));
 };
 // chip link to the damage answer opens it
 document.querySelector('a[href="#faq-damage"]').addEventListener('click',e=>{
