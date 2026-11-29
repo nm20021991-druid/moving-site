@@ -807,7 +807,7 @@ mq.innerHTML=list.map(c=>`<span>${c}</span>`).join('');
 // ---------- booking popup ----------
 // Where requests go. Put the business email here to receive them (FormSubmit, free).
 // Empty = requests are sent as a prefilled text message to the business phone.
-const LEAD_EMAIL = 'swifthaulersmoving@gmail.com';
+const LEAD_EMAIL = 'swifthaulersinfo@gmail.com';
 const BIZ_PHONE = '+19169409444';
 const dlg=document.getElementById('book'), bform=document.getElementById('bookForm'), bdone=document.getElementById('bookDone');
 fill(document.getElementById('bkFrom'), PICKUP);
@@ -854,11 +854,11 @@ bform.addEventListener('submit',async e=>{
   const sms=document.getElementById('doneSms');
   sms.href=`sms:${BIZ_PHONE}?&body=`+encodeURIComponent(summary);
   if(sent){
-    document.getElementById('doneTxt').textContent=`Thanks, ${d.name.split(' ')[0]}. We'll ${d.contact==='Text'?'text':'call'} you shortly at ${d.phone} to confirm the price and send the $100 deposit link.`;
-    sms.hidden=true; document.getElementById('doneTitle').textContent='Request received';
+    document.getElementById('doneTxt').textContent=`Thanks, ${d.name.split(' ')[0]}. We got it by email. For the fastest reply, also send it to us by text: one tap, the message is already written.`;
+    sms.textContent='Text it to us too'; sms.hidden=false; document.getElementById('doneTitle').textContent='Request received';
   }else{
     document.getElementById('doneTxt').textContent=`Almost done, ${d.name.split(' ')[0]}. Tap the button to send your request to us by text. We'll reply to confirm the price and send the $100 deposit link.`;
-    sms.hidden=false; document.getElementById('doneTitle').textContent='One last tap';
+    sms.textContent='Send my request by text'; sms.hidden=false; document.getElementById('doneTitle').textContent='One last tap';
   }
   bform.hidden=true; bdone.hidden=false;
 });
