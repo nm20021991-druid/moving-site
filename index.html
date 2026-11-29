@@ -229,13 +229,17 @@ a.svc:hover .svc-more{color:var(--paper)}
 .tier p{color:var(--text2)}
 
 /* REVIEWS */
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:900px){.reviews{grid-template-columns:1fr}}
-.rev{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.reviews{columns:3;column-gap:16px}
+@media(max-width:1000px){.reviews{columns:2}}
+@media(max-width:640px){.reviews{columns:1}}
+.rev{break-inside:avoid;margin:0 0 16px;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px}
 .stars{color:var(--accent);letter-spacing:2px}
-.rev p{margin:16px 0;font-size:17px;color:var(--paper)}
-.rev b{font-size:14px;font-weight:600}.rev small{color:var(--muted);display:block}
-.placeholder-note{margin-top:16px;font-size:12px;color:#ff7a59;text-align:center}
+.rev blockquote{margin:14px 0 18px;font-size:16px;line-height:1.55;color:var(--paper)}
+.rev b{font-size:14px;font-weight:600}.rev small{color:var(--muted);display:block;font-size:13px;margin-top:2px}
+.reviews:not(.all) .rev-more{display:none}
+.rev-all{text-align:center;margin-top:8px}
+.reviews.all+.rev-all{display:none}
+.rev-score{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--paper);margin-right:6px}
 
 /* FAQ */
 .faq{max-width:860px;margin:auto}
@@ -562,13 +566,20 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 <!-- REVIEWS -->
 <section>
   <div class="wrap">
-    <div class="sec-head rv"><h2 class="display">People<br><span class="hl">talk</span></h2><p>Real reviews from Google / Yelp go here.</p></div>
-    <div class="reviews">
-      <div class="rev rv"><div class="stars">★★★★★</div><p>"[Client review text — paste a real Google review here]"</p><b>Client name</b><small>Sacramento → San Francisco</small></div>
-      <div class="rev rv"><div class="stars">★★★★★</div><p>"[Client review text — paste a real Google review here]"</p><b>Client name</b><small>Roseville, local move</small></div>
-      <div class="rev rv"><div class="stars">★★★★★</div><p>"[Client review text — paste a real Google review here]"</p><b>Client name</b><small>Sacramento → Washington</small></div>
+    <div class="sec-head rv"><h2 class="display">People<br><span class="hl">talk</span></h2><p><span class="rev-score">5.0 <span class="stars">★★★★★</span></span> 12 reviews from verified customers. Every one of them five stars.</p></div>
+    <div class="reviews" id="reviews">
+      <figure class="rev rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I hired Swift Movers to transport appliances from Roseville to Antioch while coordinating everything from out of state. Their communication and responsiveness were amazing! They arrived on time, packed and protected everything with care, and made the entire process seamless. I highly recommend them!”</blockquote><figcaption><b>Carla L.</b><small>Nov 18, 2026 · Roseville → Antioch</small></figcaption></figure>
+      <figure class="rev rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Stefan and his associate were amazing. Stefan worked with me and my budget to make an already stressful day go so smoothly! They worked so hard and I would hire them again in a heartbeat. Thank you so much!”</blockquote><figcaption><b>Emily R.</b><small>Nov 15, 2026</small></figcaption></figure>
+      <figure class="rev rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“We had such a wonderful experience with this moving company! The crew was incredibly professional, respectful, and genuinely considerate throughout the entire process. They were extremely punctual, mindful of our time, and took great care with all of our belongings as well as our new home. We will absolutely be using them again when it's time to move our garage.”</blockquote><figcaption><b>Mariselle B.</b><small>Nov 14, 2026</small></figcaption></figure>
+      <figure class="rev rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Serg and David perfectly handled a long-distance move for me, from Sacramento to San Francisco. They were on time, worked hard and transported everything without any damage, which was my main concern. I recommend them to everyone who's looking for a moving company. Will use you guys again.”</blockquote><figcaption><b>Dmitrii F.</b><small>Nov 12, 2026 · Sacramento → San Francisco</small></figcaption></figure>
+      <figure class="rev rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I was impressed with the quality and work ethics these two young men had! They went above and beyond this evening even by doing little extras. I highly recommend.”</blockquote><figcaption><b>Kay G.</b><small>Nov 9, 2026</small></figcaption></figure>
+      <figure class="rev rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“This was the easiest move we have ever had! The guys were on time and got right to work. The move was seamless. It was worth every penny! Swift Haulers will be our go-to moving company from now on!”</blockquote><figcaption><b>Kechia G.</b><small>Oct 31, 2026</small></figcaption></figure>
+      <figure class="rev rv rev-more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“They were amazing! HIGHLY RECOMMEND!!!! Very professional, courteous, respectful and kind and were “no nonsense” about getting the job done as quickly as possible and took great care of my belongings.”</blockquote><figcaption><b>Lori R.</b><small>Oct 22, 2026</small></figcaption></figure>
+      <figure class="rev rv rev-more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“The 3 men were great and quick! They did a really good job. I was hesitant at first but happy I chose the best company to fit my needs!”</blockquote><figcaption><b>Kamaria H.</b><small>Oct 8, 2026</small></figcaption></figure>
+      <figure class="rev rv rev-more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I booked them at the absolute last minute, literally at like 3 in the morning. Their prices were fair and their work far exceeded my expectations. They came with their equipment, tools, wraps, covers and were ready to go. 10 out of 10, I would definitely recommend!!!”</blockquote><figcaption><b>Quantisha K.</b><small>Oct 5, 2026 · Last-minute booking</small></figcaption></figure>
+      <figure class="rev rv rev-more"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Thanks for helping make my move easy. Your punctuality and attention to details was smooth. I appreciate you helping. Thanks”</blockquote><figcaption><b>Omase L.</b><small>Oct 2, 2026</small></figcaption></figure>
     </div>
-    <p class="placeholder-note">DRAFT: placeholders — replace with real reviews before launch</p>
+    <div class="rev-all"><button type="button" class="btn btn-ghost" id="revAll">Show more reviews</button></div>
   </div>
 </section>
 
@@ -900,6 +911,7 @@ document.querySelectorAll('.ba').forEach(ba=>{
   addEventListener('pointerup',()=>drag=false);
   ba.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')setBA(e.clientX)});
 });
+document.getElementById('revAll').addEventListener('click',()=>{const r=document.getElementById('reviews');r.classList.add('all');r.querySelectorAll('.rev-more').forEach(e=>e.classList.add('in'));});
 </script>
 
 </html>
