@@ -215,7 +215,8 @@ a.svc:hover .svc-more{color:var(--paper)}
 @media(max-width:900px){.area{grid-template-columns:1fr}}
 .rings{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto}
 .ring{position:absolute;border-radius:50%;border:1px dashed var(--line2);top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:start center}
-.ring span{transform:translateY(-50%);background:var(--ink2);padding:2px 8px;font:500 13px Inter;color:var(--muted)}
+.ring span{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--ink2);padding:2px 10px;font:500 13px Inter;color:var(--muted);white-space:nowrap;line-height:1.4}
+@media(max-width:420px){.ring span{font-size:12px;padding:2px 6px}}
 .ring.r1{width:30%;height:30%;border:1px solid var(--accent)}
 .ring.r1 span{color:var(--accent)}
 .ring.r2{width:62%;height:62%}
