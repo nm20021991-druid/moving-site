@@ -229,10 +229,10 @@ a.svc:hover .svc-more{color:var(--paper)}
 .tier p{color:var(--text2)}
 
 /* REVIEWS */
-.reviews{columns:3;column-gap:16px}
-@media(max-width:1000px){.reviews{columns:2}}
-@media(max-width:640px){.reviews{columns:1}}
-.rev{break-inside:avoid;margin:0 0 16px;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;margin-bottom:16px}
+@media(max-width:1000px){.reviews{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.reviews{grid-template-columns:1fr}}
+.rev{margin:0;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px}
 .stars{color:var(--accent);letter-spacing:2px}
 .rev blockquote{margin:14px 0 18px;font-size:16px;line-height:1.55;color:var(--paper)}
 .rev b{font-size:14px;font-weight:600}.rev small{color:var(--muted);display:block;font-size:13px;margin-top:2px}
