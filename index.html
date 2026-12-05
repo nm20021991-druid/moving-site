@@ -759,12 +759,12 @@ const RATE={1:{2:110,3:150,4:190},0:{2:90,3:130}}; // [withTruck][movers] $/hour
 const PER_MILE=5.5; // over 100 mi, instead of drive time
 const MIN_H=3;
 const HOME=['Studio','1 BR','2 BR','3 BR','4 BR+'];
-let est=null;
+let est=null, lastRoute='';
 
 function update(){
   const a=from.value,b=to.value, mi=a===b?8:miles(a,b);
   document.getElementById('miles').textContent=mi+' mi';
-  drawRoute(a,b);
+  if(a+'|'+b!==lastRoute){ lastRoute=a+'|'+b; drawRoute(a,b); } // animate only when the route changes
 
   // price
   const s0=SZ[size];
