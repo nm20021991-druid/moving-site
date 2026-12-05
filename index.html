@@ -85,6 +85,7 @@ h1 .line{display:block}
 .map .city.on{fill:var(--accent)}
 .map .lbl{fill:#6c7488;font:500 9px Inter}
 .map .lbl.on{fill:var(--paper)}
+.map .lbl.hide{opacity:0}
 .map .route{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 6}
 .map .truck{fill:var(--paper);stroke:#070b16;stroke-width:2}
 .map .miles{position:absolute;left:12px;top:12px;font:600 12px Inter;font-variant-numeric:tabular-nums;background:var(--ink);color:var(--paper);border:1px solid var(--line2);padding:4px 8px;border-radius:6px}
@@ -95,6 +96,8 @@ h1 .line{display:block}
 .field select,.field input{width:100%;height:44px;background:var(--ink);border:1px solid var(--line2);color:var(--paper);padding:0 12px;border-radius:8px;font:500 15px Inter;appearance:none;transition:border-color .15s}
 .field select:focus,.field input:focus{outline:none;border-color:var(--paper)}
 .sizes{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
+.fields>.field{display:flex;flex-direction:column;justify-content:flex-end}
+@media(max-width:520px){.fields .sizes button{min-width:0;padding:0 4px}}
 .sizes button{flex:1;min-width:64px;height:40px;background:var(--ink);border:1px solid var(--line2);color:var(--text2);border-radius:8px;font:500 13px Inter;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
 .sizes button:hover{color:var(--paper);border-color:var(--paper)}
 .sizes button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
@@ -726,6 +729,11 @@ function initMap(){
 }
 function drawRoute(a,b){
   Object.entries(dots).forEach(([n,[c,t]])=>{const on=n===a||n===b;c.classList.toggle('on',on);c.setAttribute('r',on?5:3);if(t)t.classList.toggle('on',on);});
+  // keep the map readable: selected labels win, quiet labels that touch a placed one hide
+  const placed=[];
+  [a,b].forEach(n=>{const d=dots[n]; if(!d)return; const r=d[0].getBBox(); placed.push(r); if(d[1]){d[1].classList.remove('hide'); placed.push(d[1].getBBox());}});
+  const hit=(r,q)=>r.x<q.x+q.width+3&&q.x<r.x+r.width+3&&r.y<q.y+q.height+1&&q.y<r.y+r.height+1;
+  Object.entries(dots).forEach(([n,[c,t]])=>{if(!t||n===a||n===b)return; const r=t.getBBox(); const h=placed.some(q=>hit(r,q)); t.classList.toggle('hide',h); if(!h)placed.push(r);});
   const [x1,y1]=clampEdge(P(C[a])), [x2,y2,off]=clampEdge(P(C[b]));
   offLbl.textContent='';
   if(off){offLbl.textContent='→ '+b; offLbl.setAttribute('x',Math.min(x2,392)); offLbl.setAttribute('y',y2<24?y2+16:y2-9);}
