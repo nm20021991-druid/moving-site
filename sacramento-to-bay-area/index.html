@@ -30,7 +30,7 @@ img{display:block;max-width:100%}
 .wrap{width:min(1320px,92vw);margin:0 auto}
 .wrap.wide{width:min(1680px,94vw)}
 .display{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
-.eyebrow{font-size:14px;font-weight:500;color:var(--accent)}
+.eyebrow{font-size:14px;font-weight:500;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:10px;font:600 15px Inter,system-ui,sans-serif;border:0;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .1s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible,.sizes button:focus-visible,.tour:focus-visible,summary:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
@@ -49,7 +49,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background-color .3s}
 nav.scrolled{background:rgba(10,15,30,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:12px;font-family:Anton;font-size:24px;letter-spacing:.02em;text-transform:uppercase}
-.logo-name{display:flex;flex-direction:column;line-height:.95;white-space:nowrap}.logo-name small{font:600 10px Inter;letter-spacing:.32em;color:var(--accent);margin-top:4px}
+.logo-name{display:flex;flex-direction:column;line-height:.95;white-space:nowrap}.logo-name small{font:500 12px Inter;letter-spacing:.02em;text-transform:none;color:var(--muted);margin-top:4px}
 .logo-box{width:32px;height:32px;background:var(--accent);border-radius:6px;display:grid;place-items:center;color:var(--ink);font-size:18px;transform:rotate(-6deg)}
 .nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--text2)}
 .nav-links a{transition:color .15s}
@@ -77,7 +77,7 @@ h1 .line{display:block}
 .hl{color:var(--accent)}
 .hero-sub{font-size:19px;color:var(--text2);max-width:520px;margin:24px 0 32px}
 .hero-phone{margin-top:16px;color:var(--text2);font-size:16px}
-.hero-phone a{color:var(--paper);font-weight:600;border-bottom:1px solid var(--accent);font-variant-numeric:tabular-nums}
+.hero-phone a{color:var(--paper);font-weight:600;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
 /* QUOTE CARD */
@@ -98,7 +98,7 @@ h1 .line{display:block}
 .field select optgroup{color:var(--muted);font-weight:600}
 .field select option{color:var(--paper);background:var(--ink)}
 .field select,.field input{width:100%;height:44px;background:var(--ink);border:1px solid var(--line2);color:var(--paper);padding:0 12px;border-radius:8px;font:500 15px Inter;appearance:none;transition:border-color .15s}
-.field select:focus,.field input:focus{outline:none;border-color:var(--accent)}
+.field select:focus,.field input:focus{outline:none;border-color:var(--paper)}
 .sizes{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
 .sizes button{flex:1;min-width:64px;height:40px;background:var(--ink);border:1px solid var(--line2);color:var(--text2);border-radius:8px;font:500 13px Inter;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
 .sizes button:hover{color:var(--paper);border-color:var(--paper)}
@@ -119,7 +119,7 @@ h1 .line{display:block}
 /* CITY STRIP */
 .marquee{border-bottom:1px solid var(--line);overflow:hidden;background:var(--ink2)}
 .marquee-track{display:flex;gap:32px;justify-content:center;white-space:nowrap;padding:20px 0}
-.marquee span{font-family:Anton;font-size:24px;text-transform:uppercase;color:#3e4c69}
+.marquee span{font-family:Anton;font-size:24px;text-transform:uppercase;color:var(--muted)}
 
 section{padding:128px 0}
 @media(max-width:700px){section{padding:80px 0}}
@@ -132,7 +132,7 @@ section{padding:128px 0}
 @media(max-width:900px){.tetris{grid-template-columns:1fr;gap:40px}}
 .photo-hot{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .photo-hot img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.hot{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:var(--accent);color:var(--ink);font:600 14px Inter;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 3px rgba(10,15,30,.55)}
+.hot{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:var(--paper);color:var(--ink);font:600 14px Inter;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 3px rgba(10,15,30,.55)}
 .hot .tip{position:absolute;left:44px;top:50%;transform:translateY(-50%) translateX(-4px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);border:1px solid var(--line2);padding:12px;border-radius:8px;width:208px;font:500 13px/1.4 Inter;transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .hot{z-index:1}.hot.open{z-index:5}@media(hover:hover){.hot:hover{z-index:5}}
 .hot.open .tip{opacity:1;transform:translateY(-50%)}
@@ -142,11 +142,11 @@ section{padding:128px 0}
 @media(hover:hover){.hot:hover .tip.left{transform:translateY(-50%)}}
 .tour{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:none;border:1px solid var(--line2);border-radius:8px;cursor:pointer;font:500 14px Inter;color:var(--text2);transition:color .15s,border-color .15s}
 .tour:hover{border-color:var(--paper);color:var(--paper)}
-.tour .arr-m{display:none}
+.tour .i{width:16px;height:16px}.tour .arr-m{display:none}
 @media(max-width:900px){.tour .arr-d{display:none}.tour .arr-m{display:inline}}
 .checks{list-style:none;margin-top:32px;display:grid;gap:16px}
 .checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;color:var(--text2)}
-.checks li .i{margin-top:3px;color:var(--muted)}
+.checks li .i{margin-top:4px;color:var(--muted)}
 
 /* BEFORE / AFTER */
 .ba-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -158,7 +158,8 @@ section{padding:128px 0}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba .after{clip-path:inset(0 0 0 50%)}
 .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--accent);transform:translateX(-50%)}
-.ba .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font:600 20px Inter}
+.ba .handle::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--accent)}
+.ba .handle::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3 4 7l4 4'/%3E%3Cpath d='M4 7h16'/%3E%3Cpath d='m16 21 4-4-4-4'/%3E%3Cpath d='M20 17H4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3 4 7l4 4'/%3E%3Cpath d='M4 7h16'/%3E%3Cpath d='m16 21 4-4-4-4'/%3E%3Cpath d='M20 17H4'/%3E%3C/svg%3E") center/contain no-repeat}
 .ba .tag{position:absolute;top:16px;font:600 12px Inter;padding:4px 8px;border-radius:6px;background:rgba(10,15,30,.75)}
 .ba .tag.l{left:16px}.ba .tag.r{right:16px;background:var(--accent);color:var(--ink)}
 
@@ -168,7 +169,7 @@ section{padding:128px 0}
 @media(max-width:560px){.steps{grid-template-columns:1fr}}
 .step{background:var(--ink3);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .2s}
 .step:hover{border-color:var(--line2)}
-.step .n{font-family:Anton;font-size:56px;line-height:1;color:#3e4c69;font-variant-numeric:tabular-nums}
+.step .n{font-family:Anton;font-size:56px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
 .step h4{font-size:20px;font-weight:600;margin:16px 0 8px}
 .step p{color:var(--text2);font-size:15px}
 
@@ -176,7 +177,7 @@ section{padding:128px 0}
 .plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 @media(max-width:1000px){.plans{grid-template-columns:1fr}}
 .plan{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px;position:relative}
-.plan.featured{border-color:var(--accent)}
+.plan.featured{border-color:var(--line2)}
 .plan.included{background:transparent}
 .plan-tag{position:absolute;top:-12px;left:32px;background:var(--accent);color:var(--ink);font:600 12px Inter;padding:4px 8px;border-radius:6px}
 .plan h3{font-size:22px;font-weight:600}
@@ -186,7 +187,8 @@ section{padding:128px 0}
 .rate b{font-family:Anton,Impact,sans-serif;font-size:40px;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
 .rate small{font:500 14px Inter;color:var(--muted);margin-left:4px}
 .plan-list{list-style:none;display:grid;gap:8px;color:var(--text2);font-size:15px;margin-bottom:8px}
-.plan-list li::before{content:"✓";color:var(--muted);margin-right:8px}
+.plan-list li{display:flex;gap:8px;align-items:flex-start}
+.plan-list li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
 .plan-list.big{font-size:16px;gap:12px}
 .plan .btn{margin-top:auto}
 .ddt{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
@@ -221,7 +223,7 @@ a.svc:hover .svc-more{color:var(--paper)}
 @media(max-width:900px){.area{grid-template-columns:1fr}}
 .rings{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto}
 .ring{position:absolute;border-radius:50%;border:1px dashed var(--line2);top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:start center}
-.ring span{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--ink2);padding:2px 10px;font:500 13px Inter;color:var(--muted);white-space:nowrap;line-height:1.4}
+.ring span{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--ink2);padding:2px 12px;font:500 13px Inter;color:var(--muted);white-space:nowrap;line-height:1.4}
 @media(max-width:420px){.ring span{font-size:12px;padding:2px 6px}}
 .ring.r1{width:30%;height:30%;border:1px solid var(--accent)}
 .ring.r1 span{color:var(--accent)}
@@ -230,7 +232,7 @@ a.svc:hover .svc-more{color:var(--paper)}
 .core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:Anton;font-size:22px;text-transform:uppercase;text-align:center;line-height:1}
 .core small{display:block;font:500 12px Inter;text-transform:none;color:var(--muted);margin-top:4px}
 .tier{border-left:2px solid var(--line2);padding:4px 0 4px 20px;margin-bottom:24px}
-.tier.hot1{border-color:var(--accent)}
+.tier.hot1{border-color:var(--paper)}
 .tier h4{font-size:20px;font-weight:600;margin-bottom:8px}
 .tier p{color:var(--text2)}
 
@@ -240,12 +242,12 @@ a.svc:hover .svc-more{color:var(--paper)}
 @media(max-width:640px){.reviews{grid-template-columns:1fr}}
 .rev{margin:0;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px}
 .stars{color:var(--accent);letter-spacing:2px}
-.rev blockquote{margin:14px 0 18px;font-size:16px;line-height:1.55;color:var(--paper)}
+.rev blockquote{margin:16px 0;font-size:16px;line-height:1.55;color:var(--paper)}
 .rev b{font-size:14px;font-weight:600}.rev small{color:var(--muted);display:block;font-size:13px;margin-top:2px}
 .reviews:not(.all) .rev-more{display:none}
 .rev-all{text-align:center;margin-top:8px}
 .reviews.all+.rev-all{display:none}
-.rev-score{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--paper);margin-right:6px}
+.rev-score{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--paper);margin-right:8px}
 
 /* FAQ */
 .faq{max-width:860px;margin:auto}
@@ -262,7 +264,7 @@ details p{color:var(--text2);margin-top:12px;font-size:16px}
 .cta h2{font-size:clamp(48px,8vw,120px)}
 .cta p{font-size:19px;font-weight:500;margin:16px auto 32px;max-width:560px}
 .cta .btn{background:var(--ink);color:var(--paper)}
-.cta .btn:hover{background:#1a2440}
+.cta .btn:hover{background:var(--ink3)}
 .cta .btn-ghost{border:1px solid rgba(10,15,30,.4);color:var(--ink);background:transparent}
 .cta .btn-ghost:hover{border-color:var(--ink);background:transparent}
 .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -283,7 +285,7 @@ footer{padding:48px 0;color:var(--muted);font-size:14px}
 dialog.book{border:0;padding:0;background:transparent;color:var(--paper);max-width:min(560px,94vw);width:100%;max-height:92vh;margin:auto}
 dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 .book-in{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px;overflow:auto;overflow-x:hidden;max-height:92vh;position:relative}
-.book-x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--paper);font:500 16px Inter;cursor:pointer;transition:border-color .15s}
+.book-x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--paper);display:grid;place-items:center;cursor:pointer;transition:border-color .15s}
 .book-x:hover{border-color:var(--paper)}
 .book h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:32px;line-height:1;padding-right:40px}
 .book .lead{color:var(--text2);font-size:15px;margin:8px 0 16px}
@@ -293,7 +295,7 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 .book-grid .full{grid-column:1/-1}
 @media(max-width:520px){.book-grid{grid-template-columns:1fr}}
 .book .field textarea{width:100%;background:var(--ink);border:1px solid var(--line2);color:var(--paper);padding:12px;border-radius:8px;font:500 15px Inter;resize:vertical;min-height:64px}
-.book .field textarea:focus{outline:none;border-color:var(--accent)}
+.book .field textarea:focus{outline:none;border-color:var(--paper)}
 .book .field input[type=date]{color-scheme:dark}
 .book .seg{display:flex;gap:4px}
 .book .seg label{flex:1;margin:0;position:relative;overflow:hidden;font:500 14px Inter;color:var(--text2);border:1px solid var(--line2);border-radius:8px;padding:12px 8px;text-align:center;cursor:pointer;background:var(--ink);transition:background-color .15s,color .15s,border-color .15s}
@@ -356,7 +358,7 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Sacramento \u21c4 Bay Area", "serviceType": "Moving", "url": "https://swifthaulersmoving.com/sacramento-to-bay-area/", "description": "Movers between Sacramento and the Bay Area: San Francisco, Oakland, Berkeley, San Jose, Walnut Creek. Hourly rates, Double Drive Time, same crew door to door.", "provider": {"@type": "MovingCompany", "name": "Swift Haulers Moving", "url": "https://swifthaulersmoving.com/", "address": {"@type": "PostalAddress", "addressLocality": "Sacramento", "addressRegion": "CA", "addressCountry": "US"}}, "areaServed": "Sacramento, CA"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a move from Sacramento to San Francisco cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your home size and crew. For example, a 2-bedroom with 3 movers and a truck usually lands in the $1,230\u2013$1,570 range on our calculator, including Double Drive Time. We confirm the exact price by phone."}}, {"@type": "Question", "name": "Do you also move from the Bay Area to Sacramento?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, both directions. It's our most common route."}}, {"@type": "Question", "name": "Can you handle stairs and tight parking in the city?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tell us about stairs, elevators and parking when you call so we can plan the crew and timing."}}]}</script>
 </head><body>
-<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol><symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol></svg>
+<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol><symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol></svg>
 <nav id="nav" class="scrolled">
   <div class="wrap nav-in">
     <a href="../" class="logo"><span class="logo-box">S</span><span class="logo-name">Swift Haulers<small>Moving</small></span></a>
