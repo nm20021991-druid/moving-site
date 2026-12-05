@@ -321,6 +321,30 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 .mcall{display:none}
 @media(max-width:700px){.mcall{display:flex;position:fixed;bottom:16px;left:16px;right:16px;z-index:60}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* PHONE: shorter page. Card lists become swipe rows, the next card peeks in. */
+@media(max-width:640px){
+  section{padding:56px 0}
+  .sec-head{margin-bottom:24px}
+  .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-4vw;padding:2px 4vw 14px;scroll-padding-inline:4vw;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:none!important;border:0!important;border-radius:0!important;overflow-y:hidden}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{flex:0 0 84%;scroll-snap-align:start;margin:0!important;opacity:1!important;transform:none!important}
+  .swipe.ddt{margin-top:12px}
+  .services.swipe>.svc{border:1px solid var(--line);border-radius:16px;padding:24px}
+  .reviews.swipe .rev-more{display:block!important}
+  .reviews.swipe+.rev-all{display:none}
+  .swipe-hint{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:-8px 0 12px}
+  .ba-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .ba-grid figcaption{font-size:13px;margin-top:8px}
+  .ba .handle::before{width:44px;height:44px}
+  /* thumb-sized tap targets */
+  .badge-row .chip{min-height:44px;display:inline-flex;align-items:center}
+  .hero-phone a,.cta-alt a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  .tour{min-height:48px}
+  #sizes button,#truckmode button,.nav .btn{min-height:44px}
+  .swipe .btn{min-height:48px}
+}
+@media(min-width:641px){.swipe-hint{display:none}}
 </style>
 
 <svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol><symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol></svg>
@@ -456,7 +480,8 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
       <h2 class="display">Four steps<br><span class="hl">No surprises</span></h2>
       <p>Clear hourly rate, agreed up front. No "stairs fee" invented at the end of the day.</p>
     </div>
-    <div class="steps">
+    <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+    <div class="steps swipe">
       <div class="step rv"><div class="n">01</div><h4>Call or text</h4><p>Tell us what's moving and where. Photos of your rooms help — we'll quote from them.</p></div>
       <div class="step rv"><div class="n">02</div><h4>Clear estimate</h4><p>Crew size, hourly rate and expected hours, in writing, usually the same day.</p></div>
       <div class="step rv"><div class="n">03</div><h4>We pack & load</h4><p>Wrap, protect, strap, label. You grab a coffee.</p></div>
@@ -472,7 +497,8 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
       <h2 class="display">Simple<br><span class="hl">hourly rates</span></h2>
       <p>You pay for the time we actually work. No truck, gas or equipment fees on top.</p>
     </div>
-    <div class="plans">
+    <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+    <div class="plans swipe">
       <div class="plan featured rv">
         <h3>Movers + truck</h3>
         <p class="plan-sub">We bring the truck, the crew and all the gear.</p>
@@ -502,7 +528,7 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
         </ul>
       </div>
     </div>
-    <div class="ddt rv">
+    <div class="ddt rv swipe">
       <div><b>Double Drive Time · 10–100 miles</b><p>When we bring the truck and the move is over 10 miles, the drive between pickup and drop-off is billed at double the time. It covers the crew's trip back and is standard for California movers. Example: a 1-hour drive is billed as 2 hours. Under 10 miles, the drive is billed as is. Labor only (your truck) has no Double Drive Time.</p></div>
       <div><b>Long distance · over 100 miles</b><p>No hourly charge for the road. You pay the hourly rate for loading and unloading only, plus $5.50 per mile. Example: 3 movers, 3 hrs loading + 2 hrs unloading, 150 miles = 5 × $150 + 150 × $5.50 = $1,575.</p></div>
       <div><b>No surprises</b><p>Boxes, extra materials or special items (piano, safe, gun safe) are discussed and priced with you before the move, never added after.</p></div>
@@ -522,7 +548,8 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
       <h2 class="display">What we<br><span class="hl">move</span></h2>
       <p>Apartments, houses, garages full of boxes, one awkward piano. If it fits in a truck, we've got it.</p>
     </div>
-    <div class="services rv">
+    <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+    <div class="services rv swipe">
       <a class="svc" href="local-moves/"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></div><h4>Local moves</h4><p>Sacramento, Elk Grove, Roseville, Folsom, Davis — hourly with a clear estimate.</p><span class="svc-more">Learn more →</span></a>
       <a class="svc" href="sacramento-to-bay-area/"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg></div><h4>Sacramento ⇄ Bay Area</h4><p>SF, Oakland, San Jose and everything between. Our most-driven route.</p><span class="svc-more">Learn more →</span></a>
       <a class="svc" href="long-distance/"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></div><h4>Long distance</h4><p>Oregon, Washington, Nevada, SoCal. Same crew, door to door.</p><span class="svc-more">Learn more →</span></a>
@@ -572,7 +599,8 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 <section>
   <div class="wrap">
     <div class="sec-head rv"><h2 class="display">People<br><span class="hl">talk</span></h2><p><span class="rev-score">5.0 <span class="stars">★★★★★</span></span> 10 reviews from verified customers. Every one of them five stars.</p></div>
-    <div class="reviews" id="reviews">
+    <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+    <div class="reviews swipe" id="reviews">
       <figure class="rev rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I hired Swift Movers to transport appliances from Roseville to Antioch while coordinating everything from out of state. Their communication and responsiveness were amazing! They arrived on time, packed and protected everything with care, and made the entire process seamless. I highly recommend them!”</blockquote><figcaption><b>Carla L.</b><small>Nov 18, 2026 · Roseville → Antioch</small></figcaption></figure>
       <figure class="rev rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Stefan and his associate were amazing. Stefan worked with me and my budget to make an already stressful day go so smoothly! They worked so hard and I would hire them again in a heartbeat. Thank you so much!”</blockquote><figcaption><b>Emily R.</b><small>Nov 15, 2026</small></figcaption></figure>
       <figure class="rev rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“We had such a wonderful experience with this moving company! The crew was incredibly professional, respectful, and genuinely considerate throughout the entire process. They were extremely punctual, mindful of our time, and took great care with all of our belongings as well as our new home. We will absolutely be using them again when it's time to move our garage.”</blockquote><figcaption><b>Mariselle B.</b><small>Nov 14, 2026</small></figcaption></figure>
