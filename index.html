@@ -109,6 +109,13 @@ h1 .line{display:block}
 .result .btn{width:100%}
 .price{font-family:Anton,Impact,sans-serif;font-size:clamp(32px,3.4vw,44px);line-height:1;color:var(--paper);white-space:nowrap;margin:4px 0;font-variant-numeric:tabular-nums}
 .price-note{font-size:13px;color:var(--muted)}
+.brk{display:grid;gap:4px;margin:8px 0 6px;font-size:13px;font-variant-numeric:tabular-nums}
+.brk div{display:flex;justify-content:space-between;gap:12px;color:var(--text2)}
+.brk span{color:var(--muted)}
+.brk b{font-weight:500;white-space:nowrap}
+.brk .tot{border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.brk .tot span,.brk .tot b{color:var(--paper)}
+.brk .tot b{font-weight:600}
 .calc-honest{margin-top:12px;font-size:13px;line-height:1.5;color:var(--text2);background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px}
 
 /* back to top */
@@ -223,16 +230,20 @@ a.svc:hover .svc-more{color:var(--paper)}
 /* AREA */
 .area{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 @media(max-width:900px){.area{grid-template-columns:1fr}}
-.rings{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto}
-.ring{position:absolute;border-radius:50%;border:1px dashed var(--line2);top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:start center}
-.ring span{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--ink2);padding:2px 12px;font:500 13px Inter;color:var(--muted);white-space:nowrap;line-height:1.4}
-@media(max-width:420px){.ring span{font-size:12px;padding:2px 6px}}
-.ring.r1{width:30%;height:30%;border:1px solid var(--accent)}
-.ring.r1 span{color:var(--accent)}
-.ring.r2{width:62%;height:62%}
-.ring.r3{width:96%;height:96%}
-.core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:Anton;font-size:22px;text-transform:uppercase;text-align:center;line-height:1}
-.core small{display:block;font:500 12px Inter;text-transform:none;color:var(--muted);margin-top:4px}
+.camap{max-width:500px;width:100%;margin:auto}
+.camap svg{width:100%;height:auto;display:block;overflow:visible}
+.camap .rt{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:5 5;opacity:0;transition:opacity .6s var(--ease)}
+.camap.in .rt{opacity:.9}
+.camap .pk{fill:var(--accent)}
+.camap .dl{fill:var(--ink2);stroke:var(--paper);stroke-width:1.5}
+.camap text{font:500 11px Inter;fill:var(--text2);stroke:var(--ink2);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.camap text.hq{font:400 15px Anton,Impact,sans-serif;fill:var(--paper);letter-spacing:.03em}
+.camap text.edge{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend .lp{background:var(--accent)}
+.legend .ld{border:1.5px solid var(--paper)}
 .tier{border-left:2px solid var(--line2);padding:4px 0 4px 20px;margin-bottom:24px}
 .tier.hot1{border-color:var(--paper)}
 .tier h4{font-size:20px;font-weight:600;margin-bottom:8px}
@@ -411,8 +422,8 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
       </div>
       <div class="result">
         <div>
-          <div class="price-note" id="crew">3 movers · ~6 hrs</div>
           <div class="price" id="price">$—</div>
+          <div class="brk" id="brk"></div>
           <div class="price-note" id="pnote">Estimate. You pay for actual time, 3-hour minimum.</div>
         </div>
         <a href="#contact" class="btn btn-amber" id="exactBtn" data-book data-est>Get my exact price →</a>
@@ -587,11 +598,9 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 <!-- AREA -->
 <section id="area" style="background:var(--ink2);border-block:1px solid var(--line)">
   <div class="wrap area">
-    <div class="rings rv">
-      <div class="ring r3"><span>Delivery · any US state</span></div>
-      <div class="ring r2"><span>Pickup · Bay Area</span></div>
-      <div class="ring r1"><span>Pickup · Sacramento</span></div>
-      <div class="core">Sacramento<small>HQ</small></div>
+    <div class="camap rv">
+      <svg id="camap" viewBox="0 0 400 470" role="img" aria-label="Map of California. We pick up in Greater Sacramento and the Bay Area and deliver anywhere in California and the US."></svg>
+      <div class="legend"><span><i class="lp"></i>Pickup &amp; delivery</span><span><i class="ld"></i>Delivery</span></div>
     </div>
     <div class="rv">
       <div class="eyebrow">Service area</div>
@@ -717,6 +726,13 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 <a class="btn btn-amber mcall" href="tel:+19169409444"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call for a free quote</a>
 
 <script>
+// ---------- California outline (lon,lat pairs, simplified from US Census state shape) ----------
+const CA_GEO=[[-120.248,33.999,-120.23,34.01,-120.167,34.008,-120.14,34.026,-120.09,34.02,-120.058,34.037,-120.043,34.036,-120.047,34.0,-120.011,33.98,-119.979,33.983,-119.97,33.944,-120.018,33.936,-120.05,33.915,-120.122,33.896,-120.169,33.919,-120.224,33.989,-120.248,33.999],[-119.79,34.057,-119.756,34.057,-119.713,34.043,-119.687,34.02,-119.638,34.013,-119.612,34.021,-119.609,34.037,-119.593,34.05,-119.567,34.053,-119.521,34.034,-119.56,33.996,-119.663,33.986,-119.721,33.96,-119.758,33.959,-119.873,33.98,-119.885,34.009,-119.876,34.032,-119.923,34.069,-119.913,34.078,-119.857,34.071,-119.819,34.053,-119.79,34.057],[-120.463,34.043,-120.44,34.037,-120.415,34.055,-120.391,34.052,-120.368,34.076,-120.355,34.059,-120.359,34.05,-120.331,34.049,-120.302,34.024,-120.358,34.015,-120.409,34.032,-120.454,34.028,-120.463,34.043],[-119.544,33.28,-119.528,33.285,-119.466,33.259,-119.43,33.228,-119.476,33.216,-119.546,33.233,-119.565,33.247,-119.579,33.279,-119.562,33.271,-119.544,33.28],[-118.525,32.895,-118.574,32.969,-118.587,33.008,-118.607,33.015,-118.606,33.031,-118.575,33.034,-118.497,32.934,-118.354,32.822,-118.395,32.824,-118.426,32.801,-118.496,32.852,-118.525,32.895],[-118.5,33.45,-118.37,33.409,-118.365,33.388,-118.31,33.336,-118.305,33.31,-118.325,33.299,-118.375,33.32,-118.465,33.326,-118.489,33.357,-118.478,33.386,-118.489,33.42,-118.563,33.434,-118.604,33.477,-118.545,33.474,-118.5,33.45],[-124.066,41.465,-124.081,41.511,-124.082,41.548,-124.101,41.569,-124.101,41.602,-124.136,41.657,-124.147,41.718,-124.165,41.74,-124.177,41.746,-124.195,41.737,-124.256,41.783,-124.231,41.819,-124.208,41.888,-124.203,41.941,-124.212,41.998,-122.378,42.01,-121.035,41.993,-119.999,41.995,-120.001,39.0,-118.747,38.125,-117.501,37.22,-116.094,36.156,-114.633,35.002,-114.633,34.87,-114.553,34.767,-114.466,34.692,-114.453,34.653,-114.34,34.451,-114.177,34.349,-114.138,34.303,-114.131,34.26,-114.164,34.252,-114.244,34.18,-114.367,34.119,-114.412,34.11,-114.433,34.088,-114.438,34.023,-114.5,33.962,-114.518,33.918,-114.523,33.806,-114.494,33.708,-114.496,33.697,-114.53,33.679,-114.541,33.591,-114.536,33.569,-114.623,33.457,-114.627,33.434,-114.721,33.397,-114.672,33.258,-114.679,33.16,-114.708,33.091,-114.675,33.048,-114.624,33.029,-114.59,33.026,-114.572,33.037,-114.524,33.031,-114.469,32.972,-114.466,32.879,-114.496,32.822,-114.616,32.728,-114.679,32.737,-114.72,32.719,-115.876,32.636,-117.125,32.534,-117.137,32.619,-117.169,32.672,-117.197,32.689,-117.246,32.669,-117.258,32.726,-117.255,32.787,-117.281,32.822,-117.282,32.84,-117.256,32.859,-117.254,32.9,-117.281,33.012,-117.315,33.094,-117.363,33.168,-117.47,33.296,-117.548,33.365,-117.596,33.387,-117.646,33.441,-117.685,33.462,-117.691,33.454,-117.715,33.461,-117.726,33.483,-117.785,33.542,-117.877,33.592,-117.927,33.606,-118.03,33.676,-118.089,33.73,-118.133,33.753,-118.181,33.763,-118.188,33.749,-118.181,33.717,-118.259,33.704,-118.317,33.713,-118.361,33.737,-118.411,33.742,-118.428,33.775,-118.394,33.804,-118.392,33.841,-118.461,33.969,-118.52,34.028,-118.569,34.042,-118.745,34.032,-118.783,34.022,-118.805,34.001,-118.855,34.034,-118.938,34.043,-119.089,34.098,-119.13,34.1,-119.189,34.139,-119.216,34.146,-119.279,34.267,-119.313,34.276,-119.37,34.319,-119.39,34.318,-119.461,34.374,-119.537,34.395,-119.559,34.413,-119.617,34.421,-119.672,34.416,-119.709,34.395,-119.795,34.418,-119.874,34.409,-120.008,34.46,-120.089,34.46,-120.141,34.473,-120.295,34.471,-120.471,34.448,-120.477,34.475,-120.511,34.523,-120.581,34.557,-120.623,34.554,-120.638,34.566,-120.646,34.581,-120.64,34.604,-120.6,34.705,-120.637,34.756,-120.61,34.858,-120.639,34.88,-120.647,34.901,-120.671,34.904,-120.63,35.062,-120.631,35.102,-120.644,35.14,-120.714,35.176,-120.749,35.178,-120.76,35.16,-120.856,35.206,-120.897,35.248,-120.863,35.347,-120.866,35.393,-120.885,35.43,-120.908,35.449,-120.947,35.447,-120.969,35.46,-121.003,35.461,-121.102,35.549,-121.126,35.593,-121.167,35.635,-121.251,35.657,-121.285,35.674,-121.315,35.713,-121.316,35.753,-121.332,35.783,-121.388,35.823,-121.413,35.855,-121.462,35.886,-121.503,36.0,-121.575,36.025,-121.63,36.114,-121.68,36.166,-121.717,36.195,-121.826,36.242,-121.852,36.278,-121.888,36.303,-121.893,36.34,-121.905,36.358,-121.903,36.394,-121.914,36.404,-121.915,36.426,-121.942,36.486,-121.945,36.522,-121.926,36.525,-121.933,36.56,-121.979,36.58,-121.942,36.618,-121.936,36.637,-121.889,36.602,-121.861,36.611,-121.814,36.683,-121.788,36.804,-121.862,36.932,-121.895,36.962,-121.93,36.978,-121.973,36.954,-122.012,36.965,-122.027,36.951,-122.05,36.949,-122.106,36.956,-122.206,37.014,-122.285,37.102,-122.306,37.116,-122.337,37.117,-122.338,37.136,-122.367,37.173,-122.405,37.196,-122.419,37.241,-122.401,37.359,-122.444,37.436,-122.452,37.481,-122.472,37.501,-122.499,37.495,-122.517,37.521,-122.517,37.591,-122.501,37.6,-122.494,37.644,-122.514,37.781,-122.486,37.791,-122.478,37.811,-122.398,37.806,-122.385,37.791,-122.376,37.735,-122.357,37.73,-122.362,37.715,-122.393,37.708,-122.374,37.662,-122.386,37.638,-122.355,37.616,-122.379,37.606,-122.36,37.593,-122.318,37.591,-122.306,37.575,-122.263,37.573,-122.214,37.539,-122.197,37.537,-122.195,37.522,-122.168,37.504,-122.14,37.508,-122.128,37.5,-122.111,37.508,-122.112,37.529,-122.147,37.588,-122.163,37.668,-122.247,37.722,-122.258,37.74,-122.243,37.754,-122.331,37.784,-122.334,37.81,-122.304,37.83,-122.31,37.893,-122.335,37.909,-122.386,37.908,-122.43,37.963,-122.4,37.956,-122.368,37.978,-122.368,38.013,-122.34,38.004,-122.283,38.023,-122.263,38.045,-122.273,38.074,-122.315,38.115,-122.396,38.15,-122.44,38.117,-122.49,38.112,-122.484,38.072,-122.498,38.019,-122.463,38.003,-122.448,37.985,-122.472,37.982,-122.489,37.967,-122.479,37.942,-122.499,37.939,-122.503,37.929,-122.478,37.919,-122.472,37.903,-122.438,37.881,-122.462,37.869,-122.481,37.873,-122.479,37.825,-122.505,37.822,-122.549,37.836,-122.561,37.852,-122.657,37.905,-122.682,37.906,-122.703,37.894,-122.727,37.905,-122.737,37.926,-122.783,37.951,-122.821,37.997,-122.882,38.025,-122.957,38.029,-122.982,38.009,-122.974,37.992,-123.024,37.995,-122.992,38.042,-122.949,38.154,-122.954,38.176,-122.994,38.238,-122.969,38.243,-122.977,38.268,-123.024,38.311,-123.064,38.302,-123.075,38.323,-123.068,38.36,-123.129,38.45,-123.202,38.494,-123.25,38.511,-123.332,38.566,-123.343,38.59,-123.372,38.607,-123.442,38.7,-123.515,38.742,-123.542,38.777,-123.647,38.845,-123.66,38.873,-123.725,38.917,-123.739,38.954,-123.711,38.977,-123.69,39.031,-123.713,39.108,-123.775,39.212,-123.777,39.237,-123.804,39.279,-123.809,39.324,-123.822,39.344,-123.815,39.447,-123.766,39.553,-123.787,39.605,-123.782,39.621,-123.793,39.684,-123.808,39.711,-123.83,39.723,-123.852,39.832,-123.908,39.863,-123.93,39.91,-123.955,39.922,-123.98,39.962,-124.036,40.013,-124.08,40.03,-124.081,40.066,-124.111,40.104,-124.188,40.131,-124.215,40.161,-124.363,40.261,-124.348,40.315,-124.374,40.393,-124.41,40.438,-124.385,40.49,-124.383,40.519,-124.329,40.616,-124.177,40.844,-124.137,40.926,-124.112,41.028,-124.125,41.049,-124.154,41.054,-124.165,41.13,-124.159,41.143,-124.144,41.145,-124.107,41.23,-124.072,41.375,-124.066,41.465]];
+// rough land around California (Oregon, Nevada, Arizona, Mexico) as [lat,lon]; drawn under CA so the ocean stays only on the coast
+const NEAR_LAND=[[42,-124.2],[46,-124.6],[46,-108],[30,-108],[30.5,-116.6],[32.53,-117.12],[33.5,-116.5],[38,-120],[42,-123]];
+function geoD(proj){return CA_GEO.map(r=>{let d='';for(let i=0;i<r.length;i+=2){const [x,y]=proj([r[i+1],r[i]]);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return d+'Z';}).join('');}
+function polyD(pts,proj){return pts.map((q,i)=>{const [x,y]=proj(q);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join('')+'Z';}
+
 // ---------- cities (lat, lon) ----------
 // Pickup only in Greater Sacramento and the Bay Area; delivery anywhere.
 const PICKUP = {
@@ -744,8 +760,8 @@ fill(to, {...PICKUP, ...DELIVERY});
 from.value="Sacramento"; to.value="San Francisco";
 
 // ---------- route map (drawn SVG, Northern California) ----------
-// Box widened east so Reno and Lake Tahoe fit; their labels sit left of the dot.
-const LON0=-123.1, LON1=-119.2, LAT0=37.0, LAT1=39.95;
+// Same scale both ways (lon squeezed by cos 38.5°), wide enough east for Reno and Lake Tahoe.
+const LAT0=37.0, LAT1=39.95, LON0=-123.9, LON1=-117.86;
 const LABELED=["Sacramento","Elk Grove","Roseville","Folsom","Davis","Rocklin","Woodland","Vacaville","Stockton","Napa","Santa Rosa","Walnut Creek","Berkeley","Oakland","San Francisco","San Jose","Lake Tahoe","Reno, NV"];
 function P([la,lo]){ return [(lo-LON0)/(LON1-LON0)*400, (LAT1-la)/(LAT1-LAT0)*250]; }
 function clampEdge([x,y]){
@@ -759,7 +775,8 @@ let route, truck, offLbl; const dots={};
 function initMap(){
   for(let i=0;i<=400;i+=25) svg.appendChild(el('line',{x1:i,y1:0,x2:i,y2:250,stroke:'#0e1627'}));
   for(let i=0;i<=250;i+=25) svg.appendChild(el('line',{x1:0,y1:i,x2:400,y2:i,stroke:'#0e1627'}));
-  svg.appendChild(el('path',{d:'M0 175 Q55 170 64 160 Q74 150 88 158 Q97 168 92 185 Q88 205 110 232 L115 250 L0 250Z',fill:'#0f1a2c'}));
+  svg.appendChild(el('path',{d:polyD(NEAR_LAND,P),fill:'#0c1323'}));
+  svg.appendChild(el('path',{d:geoD(P),fill:'#131c31',stroke:'#26324f','stroke-width':.8,'stroke-linejoin':'round'}));
   route=el('path',{class:'route'}); svg.appendChild(route);
   Object.keys(C).forEach(n=>{
     const [x,y,off]=clampEdge(P(C[n])); if(off) return;
@@ -801,7 +818,7 @@ function miles(a,b){
 }
 let size=2, truckOn=1, anim;
 // crew size and typical on-site hours per home size
-const SZ=[{m:2,h:3},{m:2,h:4.5},{m:3,h:5},{m:3,h:7},{m:4,h:8}]; // h = loading + unloading
+const SZ=[{m:2,lo:1,hi:3},{m:2,lo:3,hi:5},{m:3,lo:4,hi:6},{m:3,lo:6,hi:8},{m:4,lo:7,hi:9}]; // work = loading + unloading, hours
 const RATE={1:{2:110,3:150,4:190},0:{2:90,3:130}}; // [withTruck][movers] $/hour
 const PER_MILE=5.5; // over 100 mi, instead of drive time
 const MIN_H=3;
@@ -813,39 +830,47 @@ function update(){
   document.getElementById('miles').textContent=mi+' mi';
   if(a+'|'+b!==lastRoute){ lastRoute=a+'|'+b; drawRoute(a,b); } // animate only when the route changes
 
-  // price
+  // price: work hours (range) + billed drive hours, times the hourly rate
   const s0=SZ[size];
   // no 4-person labor-only crew: big homes get 3 movers for longer
-  const crew=(!truckOn&&s0.m===4)?3:s0.m; const rate=RATE[truckOn][crew];
-  const onsiteH=(!truckOn&&s0.m===4)?s0.h*4/3:s0.h;
-  const pnote=document.getElementById('pnote');
+  const big=!truckOn&&s0.m===4, crew=big?3:s0.m, rate=RATE[truckOn][crew];
+  const wLo=big?Math.round(s0.lo*4/3):s0.lo, wHi=big?Math.round(s0.hi*4/3):s0.hi;
+  const pnote=document.getElementById('pnote'), brk=document.getElementById('brk');
   const r=v=>'$'+(Math.round(v/10)*10).toLocaleString('en-US');
-  const onsite=Math.max(MIN_H, s0.h);
+  const h=v=>{const x=Math.round(v*2)/2; return x%1?(x===.5?'½':Math.floor(x)+'½'):String(x);};
+  const row=(k,v,c='')=>`<div class="${c}"><span>${k}</span><b>${v}</b></div>`;
+  const team=`${crew} movers${truckOn?' + truck':''}`;
   if(mi>100 && !truckOn){
     countTo(document.getElementById('price'),'Call us');
-    document.getElementById('crew').textContent=`Labor only · ${mi} mi`;
+    brk.innerHTML=row('Labor only',`${mi} mi`);
     pnote.textContent='For long-distance labor-only jobs we plan crews at both ends. Call or text and we\'ll price it the same day.';
     est={route:`${a} → ${b}`,home:HOME[size],price:'quote by phone'};
     return;
   }
   if(mi>100){
     // long distance: hourly for loading + unloading, plus per mile; the drive isn't billed by the hour
-    const miles=mi*PER_MILE, low=rate*onsite*0.9+miles, high=rate*onsite*1.15+miles;
-    countTo(document.getElementById('price'), r(low)+'–'+r(high));
-    document.getElementById('crew').textContent=`${crew} movers + truck · ~${Math.round(onsite)} hrs × $${rate} + ${mi} mi × $${PER_MILE.toFixed(2)}`;
-    est={route:`${a} → ${b}`,home:HOME[size],price:r(low)+'–'+r(high)};
-    pnote.textContent='Long distance: loading and unloading time + $5.50 per mile. No charge for drive time.';
+    const lo=Math.max(MIN_H,wLo), hi=Math.max(MIN_H,wHi), perMi=mi*PER_MILE;
+    const price=r(rate*lo+perMi)+'–'+r(rate*hi+perMi);
+    countTo(document.getElementById('price'), price);
+    brk.innerHTML=row('Work · load + unload',`${h(lo)}–${h(hi)} h × $${rate}`)
+      +row(`Distance · ${mi} mi × $${PER_MILE.toFixed(2)}`, r(perMi))
+      +row('Drive time','not billed')
+      +row(`Total · ${team}`, price,'tot');
+    est={route:`${a} → ${b}`,home:HOME[size],price};
+    pnote.textContent='Long distance: loading and unloading time + $5.50 per mile. You pay for actual time.';
     return;
   }
-  const driveH = mi/45;                           // one-way drive between pickup and drop-off
-  const ddt = truckOn && mi>10;                   // Double Drive Time: our truck, 10–100 mi
+  const driveH = Math.max(.5, Math.round(mi/45*2)/2); // one-way drive between pickup and drop-off, to ½ h
+  const ddt = truckOn && mi>10;                      // Double Drive Time: our truck, 10–100 mi
   const billedDrive = ddt ? driveH*2 : driveH;
-  const hrs = Math.max(MIN_H, onsiteH + billedDrive);
-  const low=rate*hrs*0.9, high=rate*hrs*1.15;
-  countTo(document.getElementById('price'), r(low)+'–'+r(high));
-  document.getElementById('crew').textContent=`${crew} movers${truckOn?' + truck':''} · $${rate}/hr · ~${Math.round(hrs)} hrs`;
-  est={route:`${a} → ${b}`,home:HOME[size],price:r(low)+'–'+r(high)};
-  pnote.textContent = ddt ? 'Estimate incl. Double Drive Time. You pay for actual time, 3-hour minimum.' : 'Estimate. You pay for actual time, 3-hour minimum.';
+  const lo=Math.max(MIN_H, wLo+billedDrive), hi=Math.max(MIN_H, wHi+billedDrive);
+  const price=r(rate*lo)+'–'+r(rate*hi);
+  countTo(document.getElementById('price'), price);
+  brk.innerHTML=row('Work · load + unload',`${h(wLo)}–${h(wHi)} h`)
+    +row(`Drive · ${mi} mi`+(ddt?` · ${h(driveH)} h × 2`:''), `${h(billedDrive)} h`)
+    +row(`Total · ${team} · $${rate}/hr`, `${h(lo)}–${h(hi)} h`,'tot');
+  est={route:`${a} → ${b}`,home:HOME[size],price};
+  pnote.textContent = (ddt ? 'Drive time is doubled (Double Drive Time, 10–100 mi with our truck). ' : '') + 'You pay for actual time, 3-hour minimum.';
 }
 
 function countTo(node,txt){node.animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350});node.textContent=txt;}
@@ -854,6 +879,44 @@ document.querySelectorAll('#truckmode button').forEach(b=>b.onclick=()=>{documen
 document.querySelectorAll('#sizes button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sizes button').forEach(x=>x.classList.remove('on'));b.classList.add('on');size=+b.dataset.s;update();});
 initMap();
 update();
+
+// ---------- service area map: all of California ----------
+(function(){
+  const m=document.getElementById('camap'); if(!m) return;
+  const K=46, CS=Math.cos(37.3*Math.PI/180);
+  const PA=([la,lo])=>[(lo+124.55)*CS*K+4, (42.15-la)*K+6];
+  m.appendChild(el('path',{d:geoD(PA),fill:'#141e34',stroke:'#2a3756','stroke-width':1,'stroke-linejoin':'round'}));
+  const HQ=[38.58,-121.49];
+  const curve=(a,b,bend)=>{const [x1,y1]=PA(a),[x2,y2]=PA(b),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;return `M${x1} ${y1} Q${mx-dy*bend} ${my+dx*bend} ${x2} ${y2}`;};
+  // [name, [lat,lon], pickup?, label side, bend]
+  const PTS=[
+    ['Redding',[40.59,-122.39],0,'r',.12],['Chico',[39.73,-121.84],0,'r',-.1],
+    ['Reno',[39.53,-119.81],0,'r',-.12],['Lake Tahoe',[38.94,-119.98],0,'b',.1],
+    ['Santa Rosa',[38.44,-122.71],1,'l',-.15],['Napa',[38.30,-122.29],1,'r',0],
+    ['San Francisco',[37.77,-122.42],1,'l',.12],['Oakland',[37.80,-122.27],1,'',0],['San Jose',[37.34,-121.89],1,'l',.1],
+    ['Stockton',[37.96,-121.29],1,'r',0],['Fresno',[36.74,-119.79],0,'r',-.1],['Monterey',[36.60,-121.89],0,'l',.12],
+    ['Los Angeles',[34.05,-118.24],0,'r',-.12],['San Diego',[32.72,-117.16],0,'r',-.08]
+  ];
+  const g=el('g',{}); m.appendChild(g);
+  PTS.forEach(([n,c,pk,side,bend])=>{ if(bend) g.appendChild(el('path',{d:curve(HQ,c,bend),class:'rt'})); });
+  // out of state: north and east
+  const edgeN=[[42.15,-122.6],'Oregon · Washington'], edgeE=[[36.9,-114.1],'Nevada · Arizona · any US state'];
+  g.appendChild(el('path',{d:curve(HQ,edgeN[0],.1),class:'rt'}));
+  g.appendChild(el('path',{d:curve(HQ,edgeE[0],-.08),class:'rt'}));
+  const t=(x,y,txt,c,anchor)=>{const e=el('text',{x,y,class:c||'','text-anchor':anchor||'start'});e.textContent=txt;m.appendChild(e);return e;};
+  { const [x,y]=PA(edgeN[0]); t(x+6,y+4,'↑ '+edgeN[1],'edge'); }
+  { const [x,y]=PA(edgeE[0]); t(x+2,y-14,edgeE[1]+' →','edge','end'); }
+  PTS.forEach(([n,c,pk,side])=>{
+    const [x,y]=PA(c);
+    m.appendChild(el('circle',{cx:x,cy:y,r:pk?3.5:3.5,class:pk?'pk':'dl'}));
+    if(side==='b') t(x+4, y+15, n);
+    else if(side) t(side==='l'?x-7:x+7, y+4, n, '', side==='l'?'end':'start');
+  });
+  const [hx,hy]=PA(HQ);
+  m.appendChild(el('circle',{cx:hx,cy:hy,r:7,class:'pk'}));
+  m.appendChild(el('circle',{cx:hx,cy:hy,r:2.5,fill:'#0a0f1e'}));
+  t(hx-11,hy-9,'SACRAMENTO','hq','end');
+})();
 
 // marquee
 const mq=document.getElementById('mq');
