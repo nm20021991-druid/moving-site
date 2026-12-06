@@ -818,7 +818,7 @@ function miles(a,b){
 }
 let size=2, truckOn=1, anim;
 // crew size and typical on-site hours per home size
-const SZ=[{m:2,lo:1,hi:3},{m:2,lo:3,hi:5},{m:3,lo:4,hi:6},{m:3,lo:6,hi:8},{m:4,lo:7,hi:9}]; // work = loading + unloading, hours
+const SZ=[{m:2,lo:1,hi:3},{m:2,lo:1,hi:3},{m:2,lo:4,hi:6},{m:3,lo:4,hi:6},{m:4,lo:5,hi:7}]; // work = loading + unloading, hours
 const RATE={1:{2:110,3:150,4:190},0:{2:90,3:130}}; // [withTruck][movers] $/hour
 const PER_MILE=5.5; // over 100 mi, instead of drive time
 const MIN_H=3;
