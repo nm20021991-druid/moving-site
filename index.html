@@ -85,10 +85,11 @@ h1 .line{display:block}
 .quote h3 small{font-size:13px;color:var(--muted);font-weight:400}
 .map{margin:16px 0;border-radius:8px;background:#070b16;border:1px solid var(--line);overflow:hidden;aspect-ratio:16/10;position:relative}
 .map svg{width:100%;height:100%;display:block}
-.map .city{fill:#33415e}
+.map .city{fill:#3a4866}
 .map .city.on{fill:var(--accent)}
-.map .lbl{fill:#6c7488;font:500 9px Inter}
-.map .lbl.on{fill:var(--paper)}
+.map .q:not(.on){display:none}
+.map .lbl{fill:#8890a2;font:500 10px Inter;paint-order:stroke;stroke:#0a0f1e;stroke-width:3px;stroke-linejoin:round}
+.map .lbl.on{fill:var(--paper);font-weight:600}
 .map .lbl.hide{opacity:0}
 .map .route{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 6}
 .map .truck{fill:var(--paper);stroke:#070b16;stroke-width:2}
@@ -774,7 +775,6 @@ from.value="Sacramento"; to.value="San Francisco";
 // ---------- route map (drawn SVG, Northern California) ----------
 // Same scale both ways (lon squeezed by cos 38.5°), wide enough east for Reno and Lake Tahoe.
 const LAT0=37.0, LAT1=39.95, LON0=-123.9, LON1=-117.86;
-const LABELED=["Sacramento","Elk Grove","Roseville","Folsom","Davis","Rocklin","Woodland","Vacaville","Stockton","Napa","Santa Rosa","Walnut Creek","Berkeley","Oakland","San Francisco","San Jose","Lake Tahoe","Reno, NV"];
 function P([la,lo]){ return [(lo-LON0)/(LON1-LON0)*400, (LAT1-la)/(LAT1-LAT0)*250]; }
 function clampEdge([x,y]){
   const cx=Math.max(14,Math.min(386,x)), cy=Math.max(14,Math.min(236,y));
@@ -784,33 +784,36 @@ const svg=document.getElementById('mapsvg');
 const ns="http://www.w3.org/2000/svg";
 function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
 let route, truck, offLbl; const dots={};
+// Main cities always shown, each with the side its label goes on so neighbours don't collide.
+// Every other city only appears (dot + label) when it is picked.
+const LBL={"Sacramento":"r","Roseville":"r","Elk Grove":"r","Davis":"l","Santa Rosa":"l","Napa":"r","San Francisco":"l","Oakland":"r","San Jose":"r","Stockton":"r","Lake Tahoe":"r","Reno, NV":"r"};
 function initMap(){
   for(let i=0;i<=400;i+=25) svg.appendChild(el('line',{x1:i,y1:0,x2:i,y2:250,stroke:'#0e1627'}));
   for(let i=0;i<=250;i+=25) svg.appendChild(el('line',{x1:0,y1:i,x2:400,y2:i,stroke:'#0e1627'}));
   svg.appendChild(el('path',{d:polyD(NEAR_LAND,P),fill:'#0c1323'}));
   svg.appendChild(el('path',{d:geoD(P),fill:'#131c31',stroke:'#26324f','stroke-width':.8,'stroke-linejoin':'round'}));
   route=el('path',{class:'route'}); svg.appendChild(route);
+  // layers: dots under labels, labels on top, truck above all
+  const gd=el('g',{}), gl=el('g',{}); svg.appendChild(gd); svg.appendChild(gl);
   Object.keys(C).forEach(n=>{
     const [x,y,off]=clampEdge(P(C[n])); if(off) return;
-    const c=el('circle',{cx:x,cy:y,r:3,class:'city'}); svg.appendChild(c);
-    let t=null;
-    if(LABELED.includes(n)){
-      const right=x>300; // near the east edge: put the label on the left
-      t=el('text',{x:right?x+4:x+6,y:right?y+15:y+3,class:'lbl','text-anchor':right?'end':'start'});
-      t.textContent=n.replace(', NV',''); svg.appendChild(t);
-    }
+    const side=LBL[n]||(x>300?'l':'r');
+    const c=el('circle',{cx:x,cy:y,r:3,class:'city'}); gd.appendChild(c);
+    const t=el('text',{x:side==='l'?x-8:x+8,y:y+3.5,class:'lbl','text-anchor':side==='l'?'end':'start'});
+    t.textContent=n.replace(', NV',''); gl.appendChild(t);
+    if(!(n in LBL)){c.classList.add('q'); t.classList.add('q');}
     dots[n]=[c,t];
   });
-  offLbl=el('text',{class:'lbl on','font-size':'10','text-anchor':'end'}); svg.appendChild(offLbl);
+  offLbl=el('text',{class:'lbl on','text-anchor':'end'}); gl.appendChild(offLbl);
   truck=el('circle',{r:5,class:'truck'}); svg.appendChild(truck);
 }
 function drawRoute(a,b){
-  Object.entries(dots).forEach(([n,[c,t]])=>{const on=n===a||n===b;c.classList.toggle('on',on);c.setAttribute('r',on?5:3);if(t)t.classList.toggle('on',on);});
-  // keep the map readable: selected labels win, quiet labels that touch a placed one hide
+  Object.entries(dots).forEach(([n,[c,t]])=>{const on=n===a||n===b;c.classList.toggle('on',on);c.setAttribute('r',on?5:3);t.classList.toggle('on',on);});
+  // selected labels win; a main-city label that would touch one of them steps aside (hides)
   const placed=[];
-  [a,b].forEach(n=>{const d=dots[n]; if(!d)return; const r=d[0].getBBox(); placed.push(r); if(d[1]){d[1].classList.remove('hide'); placed.push(d[1].getBBox());}});
+  [a,b].forEach(n=>{const d=dots[n]; if(!d)return; d[1].classList.remove('hide'); placed.push(d[1].getBBox());});
   const hit=(r,q)=>r.x<q.x+q.width+3&&q.x<r.x+r.width+3&&r.y<q.y+q.height+1&&q.y<r.y+r.height+1;
-  Object.entries(dots).forEach(([n,[c,t]])=>{if(!t||n===a||n===b)return; const r=t.getBBox(); const h=placed.some(q=>hit(r,q)); t.classList.toggle('hide',h); if(!h)placed.push(r);});
+  Object.entries(dots).forEach(([n,[c,t]])=>{if(n===a||n===b||t.classList.contains('q'))return; const r=t.getBBox(); const h=placed.some(q=>hit(r,q)); t.classList.toggle('hide',h); if(!h)placed.push(r);});
   const [x1,y1]=clampEdge(P(C[a])), [x2,y2,off]=clampEdge(P(C[b]));
   offLbl.textContent='';
   if(off){offLbl.textContent='→ '+b; offLbl.setAttribute('x',Math.min(x2,392)); offLbl.setAttribute('y',y2<24?y2+16:y2-9);}

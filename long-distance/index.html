@@ -87,10 +87,11 @@ h1 .line{display:block}
 .quote h3 small{font-size:13px;color:var(--muted);font-weight:400}
 .map{margin:16px 0;border-radius:8px;background:#070b16;border:1px solid var(--line);overflow:hidden;aspect-ratio:16/10;position:relative}
 .map svg{width:100%;height:100%;display:block}
-.map .city{fill:#33415e}
+.map .city{fill:#3a4866}
 .map .city.on{fill:var(--accent)}
-.map .lbl{fill:#6c7488;font:500 9px Inter}
-.map .lbl.on{fill:var(--paper)}
+.map .q:not(.on){display:none}
+.map .lbl{fill:#8890a2;font:500 10px Inter;paint-order:stroke;stroke:#0a0f1e;stroke-width:3px;stroke-linejoin:round}
+.map .lbl.on{fill:var(--paper);font-weight:600}
 .map .lbl.hide{opacity:0}
 .map .route{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 6}
 .map .truck{fill:var(--paper);stroke:#070b16;stroke-width:2}
