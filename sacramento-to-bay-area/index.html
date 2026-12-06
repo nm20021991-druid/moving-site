@@ -327,6 +327,30 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
 @media(max-width:700px){.mcall{display:flex;position:fixed;bottom:16px;left:16px;right:16px;z-index:60}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
+/* PHONE: shorter page. Card lists become swipe rows, the next card peeks in. */
+@media(max-width:640px){
+  section{padding:56px 0}
+  .sec-head{margin-bottom:24px}
+  .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-4vw;padding:2px 4vw 14px;scroll-padding-inline:4vw;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:none!important;border:0!important;border-radius:0!important;overflow-y:hidden}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{flex:0 0 84%;scroll-snap-align:start;margin:0!important;opacity:1!important;transform:none!important}
+  .swipe.ddt{margin-top:12px}
+  .services.swipe>.svc{border:1px solid var(--line);border-radius:16px;padding:24px}
+  .reviews.swipe .rev-more{display:block!important}
+  .reviews.swipe+.rev-all{display:none}
+  .swipe-hint{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:-8px 0 12px}
+  .ba-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .ba-grid figcaption{font-size:13px;margin-top:8px}
+  .ba .handle::before{width:44px;height:44px}
+  /* thumb-sized tap targets */
+  .badge-row .chip{min-height:44px;display:inline-flex;align-items:center}
+  .hero-phone a,.cta-alt a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  .tour{min-height:48px}
+  #sizes button,#truckmode button,.nav .btn{min-height:44px}
+  .swipe .btn{min-height:48px}
+}
+@media(min-width:641px){.swipe-hint{display:none}}
+
 .svc-hero{padding:144px 0 64px;border-bottom:1px solid var(--line)}
 .crumbs{font-size:13px;color:var(--muted);margin-bottom:24px}
 .crumbs a{color:var(--text2);border-bottom:1px solid var(--line2)}
