@@ -943,6 +943,8 @@ mq.innerHTML=list.map(c=>`<span>${c}</span>`).join('');
 // Empty = requests are sent as a prefilled text message to the business phone.
 const LEAD_EMAIL = 'swifthaulersinfo@gmail.com';
 const BIZ_PHONE = '+19169409444';
+// Google Apps Script web app that adds each request as a row to the leads sheet (Stepan's tracker).
+const SHEET_HOOK = 'https://script.google.com/macros/s/AKfycbw5bleyPH0YFa5OQSIW-O-9nn7M8tkcbv8AIOvcCvq-s6QOR2ksMX16DieHfzFCPcxr/exec';
 const dlg=document.getElementById('book'), bform=document.getElementById('bookForm'), bdone=document.getElementById('bookDone');
 fill(document.getElementById('bkFrom'), PICKUP);
 fill(document.getElementById('bkTo'), {...PICKUP, ...DELIVERY});
@@ -978,6 +980,10 @@ bform.addEventListener('submit',async e=>{
   const summary=`New move request\n${d.name}, ${d.phone} (prefers: ${d.contact})\nDate: ${d.date}\n${d.from} → ${d.to}\n${d.size}, ${d.service}${d.notes?'\nNotes: '+d.notes:''}`;
   const send=document.getElementById('bkSend'); send.disabled=true; send.textContent='Sending…';
   let sent=false;
+  if(SHEET_HOOK){ // copy to the leads sheet; the response can't be read cross-origin, so fire and forget
+    const est=document.getElementById('bkEst');
+    fetch(SHEET_HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({...d,estimate:est.hidden?'':est.textContent.replace(/^Your estimate: /,'')})}).catch(()=>{});
+  }
   if(LEAD_EMAIL){
     try{
       const r=await fetch('https://formsubmit.co/ajax/'+LEAD_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:`Move request: ${d.from} → ${d.to}, ${d.date}`,...d})});
