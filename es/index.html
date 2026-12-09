@@ -717,6 +717,8 @@ dialog.book::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(4px)}
       <h3 id="bookTitle">Reserva tu mudanza</h3>
       <p class="lead">Deja tus datos y te llamamos o escribimos, normalmente en menos de una hora. No se cobra nada ahora.</p>
       <div class="est-line" id="bkEst" hidden></div>
+      <!-- spam trap: off-screen field that people never see; bots fill it and their request is dropped -->
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
       <div class="book-grid">
         <div class="field"><label for="bkName">Tu nombre *</label><input id="bkName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="bkPhone">Teléfono *</label><input id="bkPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(916) 555-0123" required></div>
@@ -988,6 +990,7 @@ bform.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=new FormData(bform), err=document.getElementById('bkErr');
   const d=Object.fromEntries(f.entries());
+  if(d._honey) return closeBook(); // a bot filled the hidden field
   if(!d.name.trim()) return err.textContent='Escribe tu nombre, por favor.', document.getElementById('bkName').focus();
   if((d.phone.match(/\d/g)||[]).length<10) return err.textContent='Escribe un teléfono con código de área, por ejemplo (916) 555-0123.', document.getElementById('bkPhone').focus();
   if(!d.date) return err.textContent='Elige la fecha de tu mudanza (una fecha aproximada está bien).', document.getElementById('bkDate').focus();
