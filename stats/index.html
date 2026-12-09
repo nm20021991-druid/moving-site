@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site stats — Swift Haulers</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0a0f1e;--ink2:#111a2e;--ink3:#18223a;--line:rgba(244,242,238,.09);--line2:rgba(244,242,238,.16);
+  --paper:#f4f2ee;--text2:#b3b8c5;--muted:#8890a2;--accent:#ff5a36;--visit:#5b8def;--good:#4cc38a;--bad:#ff7a6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{width:min(1240px,94vw);margin:0 auto}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,15,30,.92);backdrop-filter:blur(10px);z-index:5}
+.hd{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Anton,Impact,sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.02em;margin-right:auto}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--ink);font-style:normal}
+.logo small{font:500 13px Inter;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:4px}
+.seg{display:flex;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:7px;font-size:14px;font-weight:500;color:var(--text2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.ghost{border:1px solid var(--line2);background:none;border-radius:10px;height:38px;padding:0 14px;font-size:14px;font-weight:500;cursor:pointer}
+.ghost:hover{border-color:var(--paper)}
+main{padding:28px 0 60px}
+h2{font-size:15px;font-weight:600;margin-bottom:4px}
+.sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi .v{font-family:Anton,Impact,sans-serif;font-size:38px;line-height:1.1;margin-top:6px}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:2px}
+.kpi .d.up{color:var(--good)} .kpi .d.down{color:var(--bad)}
+.kpi.main{border-color:rgba(255,90,54,.45)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}
+/* day chart */
+.chart{position:relative;height:220px;display:flex;align-items:flex-end;gap:2px;padding-top:24px;border-bottom:1px solid var(--line2)}
+.day{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;cursor:default;min-width:0}
+.day .b{width:min(70%,28px);background:var(--visit);border-radius:4px 4px 0 0;min-height:0}
+.day .c{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--ink2)}
+.day:hover .b{filter:brightness(1.25)}
+.xl{display:flex;gap:2px;font-size:11px;color:var(--muted);margin-top:6px}
+.xl span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--text2);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--visit);margin-right:6px;vertical-align:-1px}
+.legend i.c{border-radius:50%;background:var(--accent)}
+.tip{position:fixed;pointer-events:none;background:var(--paper);color:var(--ink);font-size:13px;padding:8px 10px;border-radius:8px;z-index:20;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.tip b{display:block;font-weight:600}
+/* bar lists */
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+.row .n{color:var(--text2);font-variant-numeric:tabular-nums}
+.row .n em{font-style:normal;color:var(--accent);margin-left:8px}
+.bar{grid-column:1/-1;height:6px;background:var(--ink3);border-radius:3px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--visit);border-radius:3px}
+.row .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--muted);font-size:14px}
+/* funnel */
+.fun{display:flex;flex-direction:column;gap:12px}
+.fun .st{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:4px 12px}
+.fun .st .bar{height:28px;border-radius:6px}
+.fun .st .bar span{border-radius:6px}
+.fun .st:last-child .bar span{background:var(--accent)}
+/* hours */
+.hrs{display:flex;align-items:flex-end;gap:2px;height:90px}
+.hrs div{flex:1;background:var(--visit);border-radius:3px 3px 0 0;min-height:2px;opacity:.9}
+.hrx{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+/* recent */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:0 10px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{white-space:nowrap;color:var(--text2)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;border:1px solid var(--line2);margin:0 4px 4px 0;color:var(--text2)}
+.tag.hot{border-color:var(--accent);color:var(--paper);background:rgba(255,90,54,.15)}
+.scrollx{overflow-x:auto}
+/* live */
+.live{display:grid;grid-template-columns:260px 1fr;gap:16px;margin-bottom:16px}
+.now{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.now .v{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1}
+.now .l{font-size:14px;color:var(--text2)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px}
+.dot.off{background:var(--muted)}
+.now .s{font-size:12px;color:var(--muted);margin-top:auto}
+.feed{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;height:260px;overflow-y:auto}
+.feed h2{display:flex;justify-content:space-between;align-items:baseline}
+.feed h2 small{font-weight:400;font-size:12px;color:var(--muted)}
+.ev{display:grid;grid-template-columns:64px 92px 1fr;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ev:last-child{border:0}
+.ev .tm{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.ev .who{font-size:12px;border-radius:20px;padding:1px 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--ink3);color:var(--text2)}
+.ev.hot .what{color:var(--paper);font-weight:600}
+.ev.hot .who{background:rgba(255,90,54,.18);color:var(--paper)}
+.ev.new{animation:flash 1.6s var(--ease,ease)}
+@keyframes flash{from{background:rgba(91,141,239,.18)}to{background:transparent}}
+@media (max-width:760px){.live{grid-template-columns:1fr}.ev{grid-template-columns:52px 80px 1fr}}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login form{width:min(380px,100%);background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:28px}
+.login h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;margin-bottom:6px}
+.login p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.login input{width:100%;height:46px;border-radius:10px;border:1px solid var(--line2);background:var(--ink);color:var(--paper);padding:0 14px;font:16px Inter}
+.login button{width:100%;height:46px;margin-top:12px;border:0;border-radius:10px;background:var(--accent);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.login .err{color:var(--bad);font-size:13px;margin-top:10px;min-height:18px}
+.note{font-size:13px;color:var(--muted);margin-top:24px}
+.loading{opacity:.5;transition:opacity .2s}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.c8,.c6,.c4{grid-column:span 12}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi .v{font-size:30px}.hd .ghost{display:none}.seg button{padding:7px 9px}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form id="loginForm">
+    <h1>Site stats</h1>
+    <p>Swift Haulers Moving. Enter the password to see who visits the site and what they do.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
+    <button type="submit">Open stats</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header><div class="wrap hd">
+  <div class="logo"><i>S</i>Swift Haulers <small>site stats</small></div>
+  <div class="seg" id="range" role="group" aria-label="Period">
+    <button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="90">90 days</button>
+  </div>
+  <button class="ghost" id="refresh">Refresh</button>
+  <button class="ghost" id="logout">Log out</button>
+</div></header>
+
+<main class="wrap" id="main">
+  <section class="live">
+    <div class="now">
+      <div class="l"><span class="dot" id="liveDot"></span>On the site now</div>
+      <div class="v" id="nowN">0</div>
+      <div class="l">people in the last 5 minutes</div>
+      <div class="s" id="liveSt">Updates by itself every 10 seconds</div>
+    </div>
+    <div class="feed">
+      <h2>Live: every tap as it happens <small>newest on top</small></h2>
+      <div id="feed"><div class="empty" style="padding:10px 0">Waiting for visitors…</div></div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <div class="card c12">
+      <h2>Visitors per day</h2>
+      <div class="sub">Each bar is the number of people who opened the site that day (Pacific time). Coral dot: someone sent a request, called or texted.</div>
+      <div class="legend"><span><i></i>Visitors</span><span><i class="c"></i>Contacted us</span></div>
+      <div class="chart" id="chart"></div>
+      <div class="xl" id="xl"></div>
+    </div>
+
+    <div class="card c6">
+      <h2>From visit to customer</h2>
+      <div class="sub">How many visits got to each step</div>
+      <div class="fun" id="funnel"></div>
+    </div>
+
+    <div class="card c6">
+      <h2>Where people came from</h2>
+      <div class="sub">Visits by source · <span style="color:var(--accent)">coral</span> = how many of them contacted us</div>
+      <div class="rows" id="sources"></div>
+    </div>
+
+    <div class="card c8">
+      <h2>What people tap</h2>
+      <div class="sub">Buttons, links and calculator choices, most taps first</div>
+      <div class="rows" id="clicks"></div>
+    </div>
+
+    <div class="card c4">
+      <h2>How far they read</h2>
+      <div class="sub">Share of visits that saw each part of the home page</div>
+      <div class="rows" id="sections"></div>
+    </div>
+
+    <div class="card c4">
+      <h2>Phone or computer</h2>
+      <div class="sub">Visits by device</div>
+      <div class="rows" id="devices"></div>
+    </div>
+
+    <div class="card c4">
+      <h2>Pages opened</h2>
+      <div class="sub">Page views</div>
+      <div class="rows" id="pages"></div>
+    </div>
+
+    <div class="card c4">
+      <h2>Time of day</h2>
+      <div class="sub">When visits start, Pacific time</div>
+      <div class="hrs" id="hours"></div>
+      <div class="hrx"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>
+      <h2 style="margin-top:22px">Language and region</h2>
+      <div class="sub">Site language · visitor's time zone</div>
+      <div class="rows" id="langs"></div>
+    </div>
+
+    <div class="card c12">
+      <h2>Latest visits</h2>
+      <div class="sub">One row per visit, newest first. No names or phone numbers are collected here; requests with contact details go to the leads sheet.</div>
+      <div class="scrollx"><table><thead><tr><th>When</th><th>From</th><th>Device</th><th>Pages</th><th>Time on site</th><th>What they did</th></tr></thead><tbody id="recent"></tbody></table></div>
+    </div>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const HOOK='https://script.google.com/macros/s/AKfycbw5bleyPH0YFa5OQSIW-O-9nn7M8tkcbv8AIOvcCvq-s6QOR2ksMX16DieHfzFCPcxr/exec';
+// visits from this browser are not counted once you've opened the stats here
+try{localStorage.setItem('sh_admin','1');}catch(_){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let key=localStorage.getItem('sh_stats_key')||'', days=Number(localStorage.getItem('sh_stats_days'))||30;
+const DEMO=/[?&]demo=1/.test(location.search);
+
+const SEC={quote:'Price calculator',work:'How we pack (photo)','before-after':'Before / after sliders',how:'How it works',pricing:'Pricing',services:'Services',gallery:'Photo gallery',area:'Service area map',reviews:'Reviews',faq:'Questions (FAQ)',contact:'Contact block at the bottom'};
+const SEC_ORDER=['quote','work','before-after','how','pricing','services','gallery','area','reviews','faq','contact'];
+const PAGE={'/':'Home','/es/':'Home (Spanish)','/local-moves/':'Local moves','/sacramento-to-bay-area/':'Sacramento ⇄ Bay Area','/long-distance/':'Long distance','/packing/':'Packing','/furniture-moving/':'Furniture moving','/office-and-garage/':'Office & garage'};
+const ACT={lead:['Sent request',1],call:['Called',1],text:['Texted',1],book:['Opened booking form',0],calc:['Used calculator',0],faq:['Read FAQ',0],click:['Tapped links',0]};
+const DEV={mobile:'Phone',desktop:'Computer',tablet:'Tablet'};
+const LANG={en:'English',es:'Spanish'};
+
+function fmtSecs(s){if(!s)return '—';if(s<60)return s+'s';const m=Math.floor(s/60);return m+'m'+(s%60&&m<10?' '+s%60+'s':'');}
+function delta(cur,prev,isTime){
+  if(prev==null)return '';
+  if(!prev&&!cur)return '<div class="d">no change</div>';
+  if(!prev)return '<div class="d up">new</div>';
+  const p=Math.round((cur-prev)/prev*100);
+  if(p===0)return '<div class="d">same as before</div>';
+  return `<div class="d ${p>0?'up':'down'}">${p>0?'▲':'▼'} ${Math.abs(p)}% vs previous ${days===1?'day':days+' days'}</div>`;
+}
+function rows(el,items,opt={}){
+  if(!items.length){el.innerHTML='<div class="empty">No data yet</div>';return;}
+  const max=Math.max(...items.map(i=>i.v),1);
+  el.innerHTML=items.map(i=>`<div class="row"><span class="name" title="${esc(i.name)}">${esc(i.name)}</span><span class="n">${i.v}${opt.suffix||''}${i.c?`<em>${i.c} contacted</em>`:''}</span><div class="bar"><span style="width:${Math.max(2,i.v/(opt.max||max)*100)}%"></span></div></div>`).join('');
+}
+
+function render(r){
+  const t=r.totals,p=r.prev||{};
+  const k=[
+    ['Visitors',t.visitors,p.visitors,'Different people who opened the site'],
+    ['Contacted us',t.contacted,p.contacted,'Sent a request, called or texted',1],
+    ['Requests sent',t.leads,p.leads,'Booking form sent'],
+    ['Calls',t.calls,p.calls,'Tapped the phone number'],
+    ['Texts',t.texts,p.texts,'Tapped “Text us”'],
+    ['Avg. time on site',fmtSecs(t.avgSecs),null,'Per visit'],
+  ];
+  $('kpis').innerHTML=k.map(([l,v,pv,h,main])=>`<div class="kpi${main?' main':''}" title="${esc(h)}"><div class="l">${l}</div><div class="v">${v}</div>${pv!=null?delta(typeof v==='number'?v:0,pv):`<div class="d">${h}</div>`}</div>`).join('');
+
+  // day chart
+  const ds=r.byDay, max=Math.max(...ds.map(d=>d.visitors),1);
+  $('chart').innerHTML=ds.map((d,i)=>`<div class="day" data-i="${i}"><div class="b" style="height:${d.visitors/max*100}%"></div>${d.contacted?`<div class="c" style="bottom:calc(${d.visitors/max*100}% + 6px)"></div>`:''}</div>`).join('');
+  const step=Math.ceil(ds.length/(innerWidth<600?5:10));
+  $('xl').innerHTML=ds.map((d,i)=>`<span>${i%step===0||i===ds.length-1?shortDate(d.d):''}</span>`).join('');
+  $('chart').onmousemove=e=>{const el=e.target.closest('.day');if(!el)return hideTip();const d=ds[el.dataset.i];showTip(e,`<b>${longDate(d.d)}</b>${d.visitors} visitor${d.visitors===1?'':'s'}${d.contacted?` · ${d.contacted} contacted us`:''}`);};
+  $('chart').onmouseleave=hideTip;
+
+  // funnel
+  const f0=r.funnel[0][1]||1;
+  $('funnel').innerHTML=r.funnel.map(([n,v])=>`<div class="st"><span>${esc(n)}</span><span class="n" style="color:var(--text2)">${v}${r.funnel[0][1]?` · ${Math.round(v/f0*100)}%`:''}</span><div class="bar"><span style="width:${Math.max(1,v/f0*100)}%"></span></div></div>`).join('');
+
+  rows($('sources'),r.sources.map(s=>({name:s.name,v:s.sessions,c:s.contacted})));
+  rows($('clicks'),r.clicks.map(c=>({name:c.name,v:c.n})));
+  const secMap=Object.fromEntries(r.sections.map(s=>[s.name,s.pct]));
+  rows($('sections'),SEC_ORDER.filter(s=>secMap[s]!=null).map(s=>({name:SEC[s],v:secMap[s]})),{suffix:'%',max:100});
+  rows($('devices'),r.devices.map(s=>({name:DEV[s.name]||s.name,v:s.sessions,c:s.contacted})));
+  rows($('pages'),r.pages.map(s=>({name:PAGE[s.name]||s.name,v:s.n})));
+  const hm=Math.max(...r.hours,1);
+  $('hours').innerHTML=r.hours.map((h,i)=>`<div style="height:${h/hm*100}%" title="${i}:00 — ${h} visit${h===1?'':'s'}"></div>`).join('');
+  rows($('langs'),[...r.langs.map(s=>({name:LANG[s.name]||s.name,v:s.sessions})),...r.regions.slice(0,5).map(s=>({name:s.name.replace(/_/g,' ').replace('America/Los Angeles','California / Pacific time'),v:s.sessions}))]);
+
+  $('recent').innerHTML=r.recent.length?r.recent.map(s=>`<tr><td class="t">${whenStr(s.t)}</td><td>${esc(s.src)}</td><td>${DEV[s.dev]||esc(s.dev)}${s.lang==='es'?' · ES':''}</td><td>${s.pages.map(p=>esc(PAGE[p]||p)).join(' → ')||'—'}</td><td class="t">${fmtSecs(s.secs)}${s.scroll?` · read ${s.scroll}%`:''}</td><td>${s.acts.map(a=>ACT[a]?`<span class="tag${ACT[a][1]?' hot':''}">${ACT[a][0]}</span>`:'').join('')||'<span class="empty">just looked</span>'}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No visits in this period yet</td></tr>';
+
+  $('note').textContent=(r.firstEvent?`Counting since ${longDate(new Date(r.firstEvent).toISOString().slice(0,10))}. `:'')+'Visits from this browser are not counted. Raw data: the “Stats” tab of the Swift Haulers — Leads sheet.';
+}
+function shortDate(s){const d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
+function longDate(s){const d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
+function whenStr(t){const d=new Date(t);return d.toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+const tip=$('tip');
+function showTip(e,h){tip.innerHTML=h;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+'px';tip.style.top=(e.clientY-48)+'px';}
+function hideTip(){tip.hidden=true;}
+
+async function load(quiet){
+  if(!quiet)$('main').classList.add('loading');
+  document.querySelectorAll('#range button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.d)===days)));
+  try{
+    const r=DEMO?demo():await fetch(`${HOOK}?key=${encodeURIComponent(key)}&days=${days}`).then(x=>x.json());
+    if(r.error==='key'){logout('Wrong password.');return;}
+    const firstOpen=$('app').hidden;
+    $('login').hidden=true;$('app').hidden=false;
+    render(r);
+    if(firstOpen) pollLive(true);
+  }catch(e){
+    if($('app').hidden){$('err').textContent='Could not reach the stats. Check the internet and try again.';}
+    else $('note').textContent='Could not refresh. Check the internet and try again.';
+  }
+  $('main').classList.remove('loading');
+}
+function logout(msg){clearTimeout(liveTimer);localStorage.removeItem('sh_stats_key');key='';$('app').hidden=true;$('login').hidden=false;$('err').textContent=msg||'';}
+$('loginForm').onsubmit=e=>{e.preventDefault();key=$('pw').value.trim();localStorage.setItem('sh_stats_key',key);$('err').textContent='Checking…';load();};
+$('range').onclick=e=>{const b=e.target.closest('button');if(!b)return;days=Number(b.dataset.d);localStorage.setItem('sh_stats_days',days);load();};
+$('refresh').onclick=load;
+$('logout').onclick=()=>logout();
+
+
+// ---------- live feed ----------
+let since=Date.now()-60*60e3, who={}, whoN=0, liveTimer=null, lastFull=Date.now();
+function visitorTag(e){
+  if(!who[e.sid]) who[e.sid]='Visitor '+(++whoN);
+  return who[e.sid];
+}
+function say(e){
+  const pg=PAGE[e.page]||e.page;
+  switch(e.type){
+    case 'pv': return `opened ${pg} · from ${e.src} on ${(DEV[e.dev]||e.dev).toLowerCase()}${e.lang==='es'?' (Spanish)':''}`;
+    case 'calc': return `calculator: ${e.label}`;
+    case 'book': return `opened the booking form (“${e.label}”)`;
+    case 'lead': return `SENT A REQUEST · ${e.label}`;
+    case 'call': return `tapped Call`;
+    case 'text': return `tapped Text us`;
+    case 'faq': return `read: ${e.label}`;
+    case 'leave': return `left after ${fmtSecs(Number(e.value)||0)}${e.extra?`, scrolled ${e.extra}% of the page`:''}`;
+    default: return `tapped “${e.label}”${e.extra?` (${e.extra})`:''}`;
+  }
+}
+function hot(e){return e.type==='lead'||e.type==='call'||e.type==='text';}
+function addEvents(list,flash){
+  const feed=$('feed');
+  if(list.length&&feed.querySelector('.empty')) feed.innerHTML='';
+  list.forEach(e=>{
+    if(e.type==='leave'&&!(Number(e.value)>0)) return;
+    const d=document.createElement('div');
+    d.className='ev'+(hot(e)?' hot':'')+(flash?' new':'');
+    d.innerHTML=`<span class="tm">${new Date(e.t).toLocaleTimeString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'})}</span><span class="who">${esc(visitorTag(e))}</span><span class="what">${esc(say(e))}</span>`;
+    feed.prepend(d);
+  });
+  while(feed.children.length>200) feed.lastChild.remove();
+}
+async function pollLive(first){
+  clearTimeout(liveTimer);
+  if(document.hidden){liveTimer=setTimeout(pollLive,10000);return;}
+  try{
+    const r=DEMO?demoLive(first):await fetch(`${HOOK}?key=${encodeURIComponent(key)}&live=1&since=${since}`).then(x=>x.json());
+    if(r.error==='key') return logout('Wrong password.');
+    $('nowN').textContent=r.active;
+    $('liveDot').classList.toggle('off',!r.active);
+    if(r.events.length){addEvents(r.events,!first);since=r.events[r.events.length-1].t;}
+    $('liveSt').textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})+' · every 10 s';
+    // something important happened: refresh the totals too
+    if(!first&&(r.events.some(hot)||Date.now()-lastFull>120e3)){lastFull=Date.now();load(true);}
+  }catch(_){ $('liveSt').textContent='No connection, retrying…'; }
+  liveTimer=setTimeout(pollLive,10000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden)pollLive();});
+let demoStep=0;
+function demoLive(first){
+  const now=Date.now(), ev=(sid,type,label,o={})=>({t:now-(first?(9-demoStep++)*40e3:0),sid,type,page:'/',label,src:'Google',dev:'mobile',lang:'en',value:'',extra:'',...o});
+  if(first) return {active:2,events:[ev('a','pv','Home'),ev('a','calc','From: Roseville'),ev('a','calc','To: Oakland'),ev('a','calc','2 BR'),ev('b','pv','Home',{src:'Yelp',dev:'desktop'}),ev('a','book','Book your move'),ev('b','faq','How much is the deposit?'),ev('a','lead','2 BR · Roseville → Oakland'),ev('b','leave','',{value:74,extra:'62'})]};
+  return {active:3,events:Math.random()>.5?[ev('c','pv','Home',{src:'Facebook'})]:[]};
+}
+
+// sample numbers for ?demo=1 (only to preview the layout)
+function demo(){
+  const n=days===1?1:days, byDay=[];let seed=7;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+  for(let i=n;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);const v=Math.round(8+rnd()*22);byDay.push({d,visitors:v,sessions:v+2,contacted:rnd()>.6?Math.ceil(rnd()*3):0});}
+  const vis=byDay.reduce((a,d)=>a+d.visitors,0);
+  return {totals:{visitors:vis,sessions:vis+40,pageviews:vis*2,leads:9,calls:14,texts:6,contacted:27,avgSecs:96},prev:{visitors:Math.round(vis*.8),contacted:20,leads:7,calls:14,texts:8},byDay,
+    hours:[0,0,0,0,0,1,2,5,9,12,14,13,11,12,10,9,11,14,16,15,12,8,4,1],
+    sources:[{name:'Google',sessions:212,contacted:15},{name:'Direct / typed in',sessions:120,contacted:8},{name:'Yelp',sessions:44,contacted:3},{name:'Facebook',sessions:20,contacted:1},{name:'ChatGPT',sessions:6,contacted:0}],
+    devices:[{name:'mobile',sessions:300,contacted:22},{name:'desktop',sessions:90,contacted:5},{name:'tablet',sessions:12,contacted:0}],
+    langs:[{name:'en',sessions:370},{name:'es',sessions:32}],regions:[{name:'America/Los_Angeles',sessions:380},{name:'America/Denver',sessions:12}],
+    pages:[{name:'/',n:380},{name:'/long-distance/',n:44},{name:'/es/',n:32},{name:'/packing/',n:20}],
+    clicks:[{name:'Calculator: 2 BR',n:120},{name:'Book button: Book your move (nav)',n:61},{name:'Calculator: To: Oakland',n:40},{name:'Call (nav)',n:22},{name:'FAQ: How much is the deposit?',n:18},{name:'Request sent',n:9},{name:'Text (contact)',n:6}],
+    faqs:[],sections:[{name:'quote',pct:92},{name:'work',pct:71},{name:'before-after',pct:58},{name:'how',pct:51},{name:'pricing',pct:47},{name:'services',pct:40},{name:'gallery',pct:36},{name:'area',pct:30},{name:'reviews',pct:27},{name:'faq',pct:22},{name:'contact',pct:18}],
+    scroll:[],funnel:[['Visited the site',402],['Used the calculator',180],['Opened the booking form',61],['Sent a request, called or texted',27]],
+    recent:[{t:Date.now()-6e5,src:'Google',dev:'mobile',lang:'en',pages:['/','/long-distance/'],secs:184,scroll:76,acts:['calc','book','lead']},{t:Date.now()-36e5,src:'Yelp',dev:'mobile',lang:'en',pages:['/'],secs:41,scroll:30,acts:['call']},{t:Date.now()-72e5,src:'Direct / typed in',dev:'desktop',lang:'es',pages:['/es/'],secs:95,scroll:55,acts:['calc']},{t:Date.now()-9e6,src:'Facebook',dev:'mobile',lang:'en',pages:['/'],secs:8,scroll:5,acts:[]}],
+    firstEvent:new Date(Date.now()-40*864e5).toISOString()};
+}
+if(key||DEMO)load();
+</script>
+</body></html>
